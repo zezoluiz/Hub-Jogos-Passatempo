@@ -10,7 +10,7 @@
  *
  * Caminhos relativos: funciona na raiz e no subcaminho do
  * GitHub Pages (/Hub-Jogos-Passatempo/). */
-const CACHE = "passatempo-v5-1";
+const CACHE = "passatempo-v5-2";
 const SHELL = [
   "./",
   "./index.html",
