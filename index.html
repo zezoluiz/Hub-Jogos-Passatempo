@@ -179,6 +179,55 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 .slot:focus-visible,.col:focus-visible{outline:3px solid var(--acc);outline-offset:-2px;z-index:3}
 .kc:focus-visible{outline:3px solid var(--acc);outline-offset:1px;z-index:4}
 .b48:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* ===== Pacote 3: campo minado, desafio diario, conquistas ===== */
+body[data-s="g8"] #g8{display:flex}
+.tile{padding:14px 16px}
+.art{width:72px;height:72px}
+.a8{background:repeating-conic-gradient(var(--plate) 0 25%,var(--hole) 0 50%) 0 0/36px 36px;border-radius:14px;margin:4px;display:grid;place-items:center;font-size:34px;color:var(--coin);text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.daily{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:24px;color:var(--ink);
+ background:linear-gradient(135deg,#4a3566,#2d2354 60%);box-shadow:inset 0 0 0 2px var(--coin),0 10px 24px rgba(0,0,0,.35)}
+.daily .dic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:rgba(255,200,87,.18);color:var(--coin)}
+.daily b{display:block;font-size:19px;font-weight:800}
+.daily span{display:block;font-size:14px;color:#d8d0f5;margin-top:2px;line-height:1.35}
+.daily .dmeta{font-size:13px;font-weight:700;color:var(--coin)}
+.daily.done{box-shadow:inset 0 0 0 2px var(--acc),0 10px 24px rgba(0,0,0,.35)}
+.daily.done .dic{background:rgba(124,240,200,.18);color:var(--acc)}
+.daily.done .dmeta{color:var(--acc)}
+.dbar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:9px;overflow:hidden}
+.dbar i{display:block;height:100%;background:var(--coin);border-radius:99px;transition:width .4s}
+.daily.done .dbar i{background:var(--acc)}
+.msb{--bs:min(96vw,58dvh,440px);width:var(--bs);height:var(--bs);flex:none;background:var(--plate);border-radius:16px;padding:5px;
+ box-shadow:0 0 0 5px var(--rim),0 14px 22px rgba(0,0,0,.5);display:grid;gap:2px;touch-action:manipulation}
+.mc{display:grid;place-items:center;border-radius:22%;font-weight:800;line-height:1;cursor:pointer;user-select:none;
+ font-size:calc(var(--bs)/var(--cols)*.5);background:linear-gradient(145deg,var(--rim),var(--plate));color:var(--ink);
+ box-shadow:inset 0 -2px 3px rgba(0,0,0,.35)}
+.mc.o{background:var(--hole);box-shadow:inset 0 2px 5px rgba(0,0,0,.5);cursor:default}
+.mc.f{color:var(--coin)}
+.mc.mine{background:#5a2438;color:#ffb3c2}
+.mc.boom{background:#d6334a;color:#fff}
+.mc.wrong{background:#5a2438;color:#ff8fa3;text-decoration:line-through}
+.mc:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;z-index:3;position:relative}
+.n1{color:#7cc4ff}.n2{color:#7cf0a8}.n3{color:#ff8fa3}.n4{color:#c39bff}
+.n5{color:#ffb86b}.n6{color:#6be8e0}.n7{color:#f5f1ff}.n8{color:#a9a0cf}
+#mflag.on{background:var(--coin);color:#3a2800}
+#g8 h1{font-size:22px;white-space:nowrap}
+.toast{max-width:88vw;text-align:center}
+.achgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ach{background:var(--sf);border-radius:20px;padding:14px 12px;text-align:center;opacity:.55;filter:grayscale(.7)}
+.ach.on{opacity:1;filter:none;outline:2px solid var(--coin)}
+.ach .aic{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:26px;
+ background:rgba(255,200,87,.15);color:var(--coin)}
+.ach b{display:block;font-size:15px;line-height:1.25}
+.ach span{display:block;font-size:12.5px;color:var(--mute);line-height:1.35;margin-top:4px}
+.ach .aprog{font-size:12px;font-weight:800;color:var(--acc);margin-top:7px}
+.ach .abonus{font-size:12px;font-weight:700;color:var(--coin);margin-top:2px}
+.achbar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+.achbar i{display:block;height:100%;background:var(--acc)}
+#achbtn{position:relative}
+#achbadge{display:none;position:absolute;top:-7px;right:-4px;background:#d6334a;color:#fff;font-size:12px;font-weight:800;
+ min-width:22px;height:22px;border-radius:99px;place-items:center;padding:0 6px}
+#achbadge.on{display:grid}
 </style>
 </head>
 <body data-s="home">
@@ -247,9 +296,24 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 <div class="bar"><button id="gundo">Desfazer</button><button id="gnew">Nova partida</button><button id="shop3" class="pri">Loja</button></div>
 </div>
 <div class="ov mid" id="gend"><div class="card"><h2>Fim de jogo</h2><p>Sem movimentos possíveis</p><div class="big" id="gpts"></div><p>moedas ganhas</p><button class="pri" id="gagain">Nova partida</button><button data-go="home">Menu de jogos</button></div></div>
+
+<div id="g8" class="scr">
+<header><button class="back" data-go="home" aria-label="Voltar ao menu de jogos">‹</button><h1>Campo Minado</h1><button class="back help" data-help="g8" aria-label="Como jogar Campo Minado">?</button><button class="back snd" data-snd aria-label="Configurações de som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
+<div class="stats"><div class="stat"><b id="mleft">10</b><span>minas</span></div><div class="stat"><b id="mtm">0:00</b><span>tempo</span></div><div class="stat"><b id="mlvn">–</b><span>nível</span></div></div>
+<main><div class="msb" id="msb" role="grid" aria-label="Tabuleiro do Campo Minado"></div></main>
+<div class="bar"><button id="mflag" aria-pressed="false">⚑ Bandeira: não</button><button id="mnew">Nova partida</button><button id="shop8" class="pri">Loja</button></div>
+</div>
+<div class="ov mid" id="mlvm"><div class="card"><h2>Campo Minado</h2><p>Revele tudo sem explodir. O primeiro toque é sempre seguro.</p><button data-mlv="facil">Fácil 9×9 · até 150 moedas</button><button data-mlv="medio">Médio 12×12 · até 275 moedas</button><button data-mlv="dificil">Difícil 14×14 · até 450 moedas</button><button id="mcancel">Cancelar</button></div></div>
+<div class="ov mid" id="mend"><div class="card"><h2 id="mtt"></h2><p id="msub"></p><div class="big" id="mpts"></div><p>moedas ganhas</p><button class="pri" id="magain">Nova partida</button><button data-go="home">Menu de jogos</button></div></div>
 <div id="home" class="scr">
 <header><h1>Jogos</h1><button class="back snd" data-snd aria-label="Configurações de som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
 <main class="hm">
+<button class="daily" id="daily" aria-label="Desafio do dia">
+ <div class="dic" id="dic">☀</div>
+ <div style="flex:1;min-width:0"><b>Desafio do dia</b><span id="dtext">Carregando…</span>
+ <div class="dbar"><i id="dfill" style="width:0%"></i></div>
+ <span class="dmeta" id="dmeta"></span></div>
+</button>
 <button class="tile" data-go="g1"><div class="art a1"></div><div><b>Resta Um<span class="cont">Continuar</span></b><span>Pule os pinos até sobrar só um</span><span class="tstat" data-stat="g1"></span></div></button>
 <button class="tile" data-go="g2"><div class="art a2"><div class="cd back"></div><div class="cd">A♠</div></div><div><b>Paciência<span class="cont">Continuar</span></b><span>Organize as cartas por naipe, de A a K</span><span class="tstat" data-stat="g2"></span></div></button>
 <button class="tile" data-go="g3"><div class="art a3"><i style="background:hsl(278 62% 55%)">2</i><i style="background:hsl(306 62% 54%)">4</i><i style="background:hsl(334 62% 52%)">8</i><i style="background:hsl(2 62% 50%)">16</i></div><div><b>2048<span class="cont">Continuar</span></b><span>Deslize e junte os números iguais</span><span class="tstat" data-stat="g3"></span></div></button>
@@ -257,8 +321,9 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 <button class="tile" data-go="g5"><div class="art a5"><i></i><i></i><i></i><i></i><b class="cd r">K♥</b></div><div><b>FreeCell<span class="cont">Continuar</span></b><span>Todas as cartas à vista, use as 4 células livres</span><span class="tstat" data-stat="g5"></span></div></button>
 <button class="tile" data-go="g6"><div class="art a6"></div><div><b>Dama<span class="cont">Continuar</span></b><span>Contra o computador, com regras oficiais</span><span class="tstat" data-stat="g6"></span></div></button>
 <button class="tile" data-go="g7"><div class="art a7">&#x265E;&#xFE0E;</div><div><b>Xadrez<span class="cont">Continuar</span></b><span>Regras completas, do fácil ao insano</span><span class="tstat" data-stat="g7"></span></div></button>
+<button class="tile" data-go="g8"><div class="art a8">⚑</div><div><b>Campo Minado<span class="cont">Continuar</span></b><span>Revele as casas sem explodir nas minas</span><span class="tstat" data-stat="g8"></span></div></button>
 </main>
-<div class="bar"><button id="shop0" class="pri">Loja de temas</button></div>
+<div class="bar"><button id="achbtn">★ Conquistas<span id="achbadge"></span></button><button id="shop0" class="pri">Loja de temas</button></div>
 </div>
 <div class="ov mid" id="snd"><div class="card"><h2>Som</h2>
 <div class="row"><span>Música</span><button class="sw" id="swm" role="switch" aria-label="Música"></button></div>
@@ -290,6 +355,11 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
     <button data-pr="2" aria-label="Promover para cavalo"><span class="pg">♞︎</span>Cavalo</button>
   </div>
   <button id="xpromoc">Cancelar</button>
+</div></div>
+<div class="ov" id="achov"><div class="sheet">
+  <div class="top"><h2 id="acht">Conquistas</h2><button class="x" id="achx" aria-label="Fechar">✕</button></div>
+  <div class="achgrid" id="achgrid"></div>
+  <button class="helpok" id="achok">Voltar aos jogos</button>
 </div></div>
 <div class="ov" id="helpov"><div class="sheet">
   <div class="top"><h2 id="helpt"></h2><button class="x" id="helpx" aria-label="Fechar">✕</button></div>
@@ -325,14 +395,17 @@ try{const s=JSON.parse(localStorage.getItem("restaum")||"null");if(s&&s.eq)S=s}c
 S.own.k=S.own.k||["azul"];S.eq.k=S.eq.k||"azul";S.snd=S.snd||{m:1,f:1};
 const save=()=>{try{localStorage.setItem("restaum",JSON.stringify(S))}catch(e){}};
 S.st=S.st||{};
-for(const g of["g1","g2","g3","g4","g5","g6","g7"])S.st[g]=Object.assign({p:0,w:0,d:0,l:0},S.st[g]||{});
-S.st.g4.best=S.st.g4.best||{};
+for(const g of["g1","g2","g3","g4","g5","g6","g7","g8"])S.st[g]=Object.assign({p:0,w:0,d:0,l:0},S.st[g]||{});
+S.st.g4.best=S.st.g4.best||{};S.st.g8.best=S.st.g8.best||{};
 const fmtT=t=>(t/60|0)+":"+String(t%60).padStart(2,"0");
 function statTxt(g){
  const t=S.st[g],parts=[];
  if(g==="g1"){if(t.p)parts.push(t.p+(t.p>1?" partidas":" partida"),t.w+(t.w===1?" vitória":" vitórias"));if(S.best!=null)parts.push("recorde: "+S.best+(S.best===1?" pino":" pinos"))}
  else if(g==="g3"){if(t.p)parts.push(t.p+(t.p>1?" partidas":" partida"));if(S.g48)parts.push("recorde: "+S.g48+" pontos")}
  else if(g==="g4"){if(t.p)parts.push(t.w+(t.w===1?" vitória":" vitórias")+" em "+t.p+(t.p>1?" partidas":" partida"));
+  const bs=Object.entries(t.best).sort((a,b)=>a[1]-b[1])[0];
+  if(bs)parts.push("melhor tempo: "+fmtT(bs[1])+" ("+({facil:"Fácil",medio:"Médio",dificil:"Difícil"})[bs[0]]+")")}
+ else if(g==="g8"){if(t.p)parts.push(t.w+(t.w===1?" vitória":" vitórias")+" em "+t.p+(t.p>1?" partidas":" partida"));
   const bs=Object.entries(t.best).sort((a,b)=>a[1]-b[1])[0];
   if(bs)parts.push("melhor tempo: "+fmtT(bs[1])+" ("+({facil:"Fácil",medio:"Médio",dificil:"Difícil"})[bs[0]]+")")}
  else if(g==="g6"||g==="g7"){if(t.p)parts.push(t.w+"V · "+t.d+"E · "+t.l+"D")}
@@ -408,7 +481,7 @@ function finish(){
  let bonus=({1:500,2:200,3:100,4:50})[n]||0;
  if(n===1&&b[24]===1)bonus+=300;
  const tot=score+bonus;
- S.coins+=tot;if(S.best==null||n<S.best)S.best=n;stat("g1",n===1?1:-1);
+ S.coins+=tot;if(S.best==null||n<S.best)S.best=n;stat("g1",n===1?1:-1);hubFinish("g1",n===1?1:-1,{pegs:n,center:n===1&&b[24]===1});
  $("etitle").textContent=({1:"Gênio!",2:"Mestre!",3:"Muito bom!",4:"Bom jogo!"})[n]||"Sem jogadas";
  $("esub").textContent=n===1?"Sobrou 1 pino"+(b[24]===1?" no centro":""):"Sobraram "+n+" pinos";
  $("epts").textContent="+"+tot;
@@ -447,7 +520,7 @@ $("items").addEventListener("click",e=>{
  const k=el.dataset.k,D={b:BT,p:PT,k:KT}[tab];
  if(el.dataset.a==="buy"){
   if(S.coins<D[k].c)return;
-  S.coins-=D[k].c;S.own[tab].push(k);sfx("buy");
+  S.coins-=D[k].c;S.own[tab].push(k);sfx("buy");hubBuy();
  }
  S.eq[tab]=k;save();theme();drawShop();render();
 });
@@ -461,7 +534,7 @@ const KT={
 };
 function upc(){document.querySelectorAll(".cn").forEach(e=>e.textContent=S.coins)}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
-function go(s){document.body.dataset.s=s;$("end").classList.remove("open");$("kend").classList.remove("open");$("gend").classList.remove("open");$("sdend").classList.remove("open");$("fend").classList.remove("open");$("dend").classList.remove("open");$("xend").classList.remove("open");upc();if(s==="g7"&&!XS)$("xlvm").classList.add("open");if(s==="g6"&&!DB)$("dlvm").classList.add("open");if(s==="g4"&&!SD)$("sdlv").classList.add("open")}
+function go(s){document.body.dataset.s=s;$("end").classList.remove("open");$("kend").classList.remove("open");$("gend").classList.remove("open");$("sdend").classList.remove("open");$("fend").classList.remove("open");$("dend").classList.remove("open");$("xend").classList.remove("open");$("mend").classList.remove("open");upc();if(s==="g8"&&!MS)$("mlvm").classList.add("open");if(s==="g7"&&!XS)$("xlvm").classList.add("open");if(s==="g6"&&!DB)$("dlvm").classList.add("open");if(s==="g4"&&!SD)$("sdlv").classList.add("open")}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
 $("shop0").onclick=openShop;$("shop2").onclick=openShop;
 const SU="♠♥♣♦",lab=r=>({1:"A",11:"J",12:"Q",13:"K"})[r]||r,lst=a=>a[a.length-1];
@@ -517,7 +590,7 @@ function toFo(){
  return true;
 }
 function kwin(){
- if(kwon)return;kwon=true;kpaid=true;sfx("win");const p=kscore+500;S.coins+=p;stat("g2",1);
+ if(kwon)return;kwon=true;kpaid=true;sfx("win");const p=kscore+500;S.coins+=p;stat("g2",1);hubFinish("g2",1,{});
  $("kpts").textContent="+"+p;krender();$("kend").classList.add("open");
 }
 $("kboard").addEventListener("click",e=>{
@@ -668,10 +741,10 @@ function gmove(d){
  ghist.push({G:old,gsc:sc0});if(ghist.length>20)ghist.shift();
  gadd();sfx(merged?"found":"card");
  if(gsc>(S.g48||0)){S.g48=gsc;save()}
- if(!gwon&&G.includes(2048)){gwon=true;toast("Você chegou ao 2048!");sfx("win")}
+ if(!gwon&&G.includes(2048)){gwon=true;toast("Você chegou ao 2048!");sfx("win")}hubTile(Math.max(...G));
  grender();
  if(!G.includes(0)&&!G.some((v,i)=>(i%4<3&&v===G[i+1])||(i<12&&v===G[i+4]))){
-  gover=true;const p=gpay();stat("g3",gwon?1:-1);upc();$("gpts").textContent="+"+p;
+  gover=true;const p=gpay();stat("g3",gwon?1:-1);hubFinish("g3",gwon?1:-1,{tile:Math.max(...G)});upc();$("gpts").textContent="+"+p;
   setTimeout(()=>{sfx("end");$("gend").classList.add("open")},450);
  }
 }
@@ -777,7 +850,7 @@ function sdhint(){
 function sdwin(){
  const s=SD;if(s.done)return;s.done=true;
  const b=LV[s.lv].c,p=Math.max(b/2,b-s.e*10-s.h*20);
- S.coins+=p;const bt=S.st.g4.best;if(bt[s.lv]==null||s.t<bt[s.lv])bt[s.lv]=s.t;stat("g4",1);sfx("win");upc();
+ S.coins+=p;const bt=S.st.g4.best;if(bt[s.lv]==null||s.t<bt[s.lv])bt[s.lv]=s.t;stat("g4",1);hubFinish("g4",1,{lv:s.lv,t:s.t,e:s.e,h:s.h});sfx("win");upc();
  $("sdtm").textContent="Tempo "+fmt(s.t)+" · "+s.e+" erros · "+s.h+" dicas";$("sdp").textContent="+"+p;
  setTimeout(()=>$("sdend").classList.add("open"),500);
 }
@@ -854,7 +927,7 @@ function ftoFo(){
 }
 function fwin(){
  if(fwon)return;fwon=true;
- const p=Math.max(100,400-2*fmoves);S.coins+=p;stat("g5",1);sfx("win");
+ const p=Math.max(100,400-2*fmoves);S.coins+=p;stat("g5",1);hubFinish("g5",1,{});sfx("win");
  $("fpts").textContent="+"+p;$("fmvs").textContent=fmoves+" jogadas";
  frender();$("fend").classList.add("open");
 }
@@ -1033,7 +1106,7 @@ function dreply(tok){
 function dfinish(res){
  if(dover)return;dover=true;dbusy=false;dTok++;const b=DLV[dlv].c;
  const p=res>0?(du?b/2:b):res===0?b/4:0;
- S.coins+=p;stat("g6",res);upc();sfx(res>0?"win":"end");
+ S.coins+=p;stat("g6",res);hubFinish("g6",res,{lv:dlv});upc();sfx(res>0?"win":"end");
  $("dtt").textContent=res>0?"Você venceu!":res<0?"Você perdeu":"Empate";
  $("dsub").textContent=res>0?(du?"Metade das moedas por usar desfazer":"Vitória no nível "+DLV[dlv].n):res<0?"Sem jogadas possíveis. Tente de novo!":"20 lances sem captura";
  $("dpts").textContent="+"+p;
@@ -1224,7 +1297,7 @@ function xcheck(){
 }
 function xfinish(e){
  if(xover)return;xover=true;xbusy=false;xTok++;const b=XL[xlv].c,p=Math.floor(e.res>0?(xu?b/2:b):e.res===0?b/4:0);
- S.coins+=p;stat("g7",e.res);upc();sfx(e.res>0?"win":"end");
+ S.coins+=p;stat("g7",e.res);hubFinish("g7",e.res,{lv:xlv});upc();sfx(e.res>0?"win":"end");
  $("xtt").textContent=e.res>0?"Você venceu!":e.res<0?"Você perdeu":"Empate";
  $("xsub").textContent=e.why+(e.res>0&&xu?" · metade das moedas por usar desfazer":"");
  $("xpts").textContent="+"+p;
@@ -1443,8 +1516,8 @@ document.addEventListener("keydown",e=>{
   e.preventDefault();el.click();return;
  }
  if(e.key.startsWith("Arrow")&&el&&el.dataset&&el.dataset.i!=null){
-  const box=el.closest(".grid,.dbd,.sdk");if(!box)return;
-  const cols=box.classList.contains("grid")?7:box.classList.contains("sdk")?9:8;
+  const box=el.closest(".grid,.dbd,.sdk,.msb");if(!box)return;
+  const cols=box.dataset.cols?+box.dataset.cols:box.classList.contains("grid")?7:box.classList.contains("sdk")?9:8;
   if(box.classList.contains("sdk"))return; /* Sudoku tem navegação própria */
   e.preventDefault();
   const i=+el.dataset.i,r=i/cols|0,c=i%cols;
@@ -1469,7 +1542,8 @@ function snapshot(){
   g6:(DB&&!dover)?{b:[...DB],dlv,dq,dh:dh.map(o=>({b:[...o.b],q:o.q})),dlast,dsel,du,busy:dbusy}:null,
   g7:(XS&&!xover)?{XS:{b:[...XS.b],side:XS.side,cas:XS.cas,ep:XS.ep,half:XS.half},xlv,
     xh:xh.map(o=>({s:{b:[...o.s.b],side:o.s.side,cas:o.s.cas,ep:o.s.ep,half:o.s.half},r:o.r,l:o.l})),
-    xlast,xsel,xu,xrep}:null};
+    xlast,xsel,xu,xrep}:null,
+  g8:(MS&&MS.started&&!MS.over)?{MS,mflag}:null};
 }
 function badges(s){
  document.querySelectorAll(".tile[data-go]").forEach(t=>{
@@ -1506,6 +1580,7 @@ function restoreGames(){
    xh=(s.g7.xh||[]).map(o=>({s:{b:Int8Array.from(o.s.b),side:o.s.side,cas:o.s.cas,ep:o.s.ep,half:o.s.half},r:o.r,l:o.l}));
    xlast=s.g7.xlast||[];xsel=s.g7.xsel;xu=!!s.g7.xu;xrep=s.g7.xrep||{};xover=false;
    xbusy=XS.side===-1;xrender();if(xbusy){const tok=++xTok;setTimeout(()=>xreply(tok),400)}}}catch(e){}
+ try{if(s.g8&&s.g8.MS&&s.g8.MS.b&&s.g8.MS.b.length===s.g8.MS.rows*s.g8.MS.cols){MS=s.g8.MS;mflag=!!s.g8.mflag;mflagUI();mrender()}}catch(e){}
  lastSnap=JSON.stringify(snapshot());badges(snapshot());
 }
 function askNew(name,prog,act,extra){
@@ -1528,6 +1603,7 @@ const HELP={
  g5:{t:"Como jogar · FreeCell",h:"<p><b>Objetivo:</b> montar as 4 bases por naipe, do <b>Ás ao Rei</b>. Todas as cartas começam viradas para cima.</p><ul><li>Toque numa carta (ou sequência) para selecionar e toque no destino para mover.</li><li>Na mesa, empilhe em ordem decrescente alternando as cores.</li><li>As <b>4 células livres</b> no topo guardam uma carta cada — use para desemperrar sequências.</li><li>Sequências longas só se movem de uma vez se houver células livres e colunas vazias suficientes.</li><li>Toque duas vezes numa carta para mandá-la direto à base, se der.</li></ul><p>Quanto menos jogadas, mais moedas ao vencer. <b>Desfazer</b> volta a última jogada e a partida salva sozinha.</p>"},
  g6:{t:"Como jogar · Dama",h:"<p><b>Objetivo:</b> capturar todas as peças do computador ou deixá-lo sem jogadas. Você joga com as peças claras, que sobem no tabuleiro.</p><ul><li>Toque numa peça sua e depois numa casa destacada para mover. Peças comuns andam 1 casa na diagonal, para a frente.</li><li><b>Captura é obrigatória</b> e vale a <b>lei da maioria</b>: se der para capturar mais peças num caminho, você é obrigado a seguir por ele. Peças que podem capturar ficam destacadas em dourado.</li><li>Quem chega à última fileira vira <b>dama</b> (coroa): anda e captura a qualquer distância na diagonal, a chamada dama voadora.</li></ul><p>Vencer rende moedas conforme o nível; usar <b>Desfazer</b> corta o prêmio pela metade. A partida salva sozinha.</p>"},
  g7:{t:"Como jogar · Xadrez",h:"<p><b>Objetivo:</b> dar <b>xeque-mate</b> no rei do computador. Você joga de <b>brancas</b> e começa.</p><ul><li>Toque numa peça sua para ver os destinos possíveis e toque no destino para mover.</li><li>Valem todas as regras: roque, captura en passant e promoção do peão — ao chegar à última fileira, <b>você escolhe</b> a peça: dama, torre, bispo ou cavalo.</li><li>Empate por afogamento, repetição de posição, regra dos 50 lances ou material insuficiente.</li></ul><p>Vencer rende moedas conforme o nível; usar <b>Desfazer</b> corta o prêmio pela metade. A partida salva sozinha.</p>"}
+,g8:{t:"Como jogar · Campo Minado",h:"<p><b>Objetivo:</b> revelar todas as casas sem mina. Se revelar uma mina, <b>explode</b> e a partida acaba — não tem desfazer.</p><ul><li>Toque numa casa para revelar. O <b>primeiro toque é sempre seguro</b> e abre uma área.</li><li>O número numa casa diz quantas minas há nas 8 casas ao redor dela.</li><li>Marque onde você acha que há mina com uma <b>bandeira ⚑</b>: ligue o <b>Modo bandeira</b>, segure o dedo na casa, ou aperte <b>F</b> no teclado.</li><li>Toque num número já aberto cujas bandeiras ao redor já fecham a conta para revelar os vizinhos de uma vez — mas se alguma bandeira estiver errada, explode!</li></ul><p>Vencer rende moedas conforme o nível, com bônus por terminar rápido. A partida salva sozinha: pode fechar e continuar depois.</p>"}
 };
 document.addEventListener("click",e=>{
  const h=e.target.closest("[data-help]");if(!h)return;
@@ -1543,7 +1619,258 @@ document.addEventListener("keydown",()=>setTimeout(saveGames,80));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)saveGames()});
 window.addEventListener("beforeunload",saveGames);
 
-theme();fresh();kfresh();gfresh();ffresh();restoreGames();go("home");sndUI();drawStats();saveGames();
+
+/* ===== Pacote 3: campo minado, desafio diario e conquistas ===== */
+const MLV={facil:{n:"Fácil",r:9,c:9,m:10,coins:100,par:180,cap:50},
+ medio:{n:"Médio",r:12,c:12,m:24,coins:200,par:420,cap:75},
+ dificil:{n:"Difícil",r:14,c:14,m:36,coins:350,par:720,cap:100}};
+let MS=null,mflag=false,mSuppress=0,mPressT=null;
+const mIdx=(r,c)=>r*MS.cols+c;
+function mNeighbors(i){const r=i/MS.cols|0,c=i%MS.cols,o=[];
+ for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;
+  const rr=r+dr,cc=c+dc;if(rr>=0&&rr<MS.rows&&cc>=0&&cc<MS.cols)o.push(mIdx(rr,cc))}return o}
+function msStart(lv){const L=MLV[lv];
+ MS={lv,rows:L.r,cols:L.c,mines:L.m,started:false,over:false,won:false,t:0,opened:0,flags:0,
+  paid:false,boom:-1,usedFlag:false,b:Array.from({length:L.r*L.c},()=>({m:0,n:0,o:0,f:0}))};
+ $("mlvm").classList.remove("open");$("mend").classList.remove("open");mrender();saveGames()}
+function mplant(safe){const banned=new Set([safe,...mNeighbors(safe)]);
+ const cand=MS.b.map((_,i)=>i).filter(i=>!banned.has(i));
+ for(let i=cand.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cand[i],cand[j]]=[cand[j],cand[i]]}
+ cand.slice(0,MS.mines).forEach(i=>MS.b[i].m=1);
+ MS.b.forEach((x,i)=>{x.n=mNeighbors(i).filter(j=>MS.b[j].m).length})}
+function mOpen(i){const x=MS.b[i];if(x.o||x.f)return true;
+ if(x.m)return false;
+ const stack=[i];
+ while(stack.length){const j=stack.pop(),y=MS.b[j];if(y.o||y.f||y.m)continue;
+  y.o=1;MS.opened++;if(y.n===0)mNeighbors(j).forEach(k=>{if(!MS.b[k].o)stack.push(k)})}
+ return true}
+function mCheckWin(){if(MS.opened>=MS.rows*MS.cols-MS.mines)mfinish(true,-1)}
+function mReveal(i){if(!MS.started){mplant(i);MS.started=true}
+ if(!mOpen(i)){mfinish(false,i);return}
+ sfx("card");mrender();mCheckWin();saveGames()}
+function mChord(i){const x=MS.b[i];if(!x.o||!x.n)return;
+ const nb=mNeighbors(i);if(nb.filter(j=>MS.b[j].f).length!==x.n)return;
+ for(const j of nb){if(!MS.b[j].o&&!MS.b[j].f){if(!mOpen(j)){mfinish(false,j);return}}}
+ sfx("card");mrender();mCheckWin();saveGames()}
+function mFlag(i){const x=MS.b[i];if(x.o||MS.over)return;
+ x.f=x.f?0:1;MS.flags+=x.f?1:-1;if(x.f)MS.usedFlag=true;sfx("sel");mrender();saveGames()}
+function mClick(i){if(!MS||MS.over)return;const x=MS.b[i];
+ if(mflag&&!x.o){mFlag(i);return}
+ if(x.o){mChord(i);return}
+ if(x.f)return;
+ mReveal(i)}
+function mfinish(won,boom){if(!MS||MS.over)return;MS.over=true;MS.won=won;MS.boom=boom;
+ const L=MLV[MS.lv];let p=0;
+ if(won){const bonus=Math.min(L.cap,Math.max(0,Math.round((L.par-MS.t)/2)));p=L.coins+bonus;
+  MS.b.forEach(x=>{if(x.m&&!x.f){x.f=1;MS.flags++}});
+  const bt=S.st.g8.best;if(bt[MS.lv]==null||MS.t<bt[MS.lv])bt[MS.lv]=MS.t}
+ if(!MS.paid){MS.paid=true;S.coins+=p;stat("g8",won?1:-1);
+  hubFinish("g8",won?1:-1,{lv:MS.lv,t:MS.t,usedFlag:MS.usedFlag})}
+ save();upc();sfx(won?"win":"end");if(!won&&navigator.vibrate)navigator.vibrate(140);
+ $("mtt").textContent=won?"Você venceu!":"Boom! 💥";
+ $("msub").textContent=won?"Campo limpo no nível "+L.n+" em "+fmtT(MS.t)+(MS.usedFlag?"":" — e sem usar bandeiras!")
+  :"Você pisou numa mina no nível "+L.n+". As bandeiras erradas estão riscadas.";
+ $("mpts").textContent="+"+p;
+ mrender();saveGames();
+ setTimeout(()=>$("mend").classList.add("open"),won?450:700)}
+function mrender(){if(!MS)return;const box=$("msb");
+ const foc=focCap("msb");
+ box.style.setProperty("--cols",MS.cols);
+ box.style.gridTemplateColumns="repeat("+MS.cols+",1fr)";box.style.gridTemplateRows="repeat("+MS.rows+",1fr)";box.style.gap=MS.cols>12?"1px":"2px";
+ let h="";
+ MS.b.forEach((x,i)=>{const r=i/MS.cols|0,c=i%MS.cols;let cl="mc",txt="",lab;
+  if(x.o){cl+=" o";if(x.n){txt=x.n;cl+=" n"+x.n}
+   lab="Linha "+(r+1)+", coluna "+(c+1)+": "+(x.n?x.n+(x.n===1?" mina ao redor":" minas ao redor"):"vazia")}
+  else if(MS.over&&x.m&&!x.f){cl+=" mine"+(i===MS.boom?" boom":"");txt="✹";
+   lab="Linha "+(r+1)+", coluna "+(c+1)+": mina"+(i===MS.boom?" que explodiu":"")}
+  else if(MS.over&&x.f&&!x.m){cl+=" wrong";txt="⚑";
+   lab="Linha "+(r+1)+", coluna "+(c+1)+": bandeira errada, não havia mina"}
+  else if(x.f){cl+=" f";txt="⚑";lab="Linha "+(r+1)+", coluna "+(c+1)+": com bandeira"}
+  else lab="Linha "+(r+1)+", coluna "+(c+1)+": fechada";
+  h+='<div class="'+cl+'" role="button" tabindex="0" data-i="'+i+'" aria-label="'+lab+'">'+txt+"</div>"});
+ box.innerHTML=h;box.dataset.cols=MS.cols;
+ $("mleft").textContent=MS.mines-MS.flags;$("mtm").textContent=fmtT(MS.t);
+ $("mlvn").textContent=MLV[MS.lv].n;upc();focRes("msb",foc)}
+function mflagUI(){const b=$("mflag");b.textContent=mflag?"⚑ Bandeira: sim":"⚑ Bandeira: não";
+ b.classList.toggle("on",mflag);b.setAttribute("aria-pressed",mflag)}
+$("mflag").onclick=()=>{mflag=!mflag;mflagUI();sfx("sel")};
+$("msb").addEventListener("click",e=>{if(Date.now()<mSuppress)return;
+ const el=e.target.closest("[data-i]");if(el)mClick(+el.dataset.i)});
+$("msb").addEventListener("pointerdown",e=>{const el=e.target.closest("[data-i]");if(!el)return;
+ const i=+el.dataset.i;clearTimeout(mPressT);
+ mPressT=setTimeout(()=>{mSuppress=Date.now()+600;if(navigator.vibrate)navigator.vibrate(25);mFlag(i)},450)});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>
+ $("msb").addEventListener(ev,()=>clearTimeout(mPressT)));
+$("msb").addEventListener("contextmenu",e=>{e.preventDefault();
+ if(Date.now()<mSuppress)return;
+ const el=e.target.closest("[data-i]");if(el)mFlag(+el.dataset.i)});
+document.addEventListener("keydown",e=>{
+ if(document.body.dataset.s!=="g8")return;
+ const el=e.target;
+ if((e.key==="f"||e.key==="F")&&el&&el.dataset&&el.dataset.i!=null&&$("msb").contains(el)){
+  e.preventDefault();mFlag(+el.dataset.i)}});
+$("mnew").onclick=()=>$("mlvm").classList.add("open");
+$("magain").onclick=()=>{$("mend").classList.remove("open");$("mlvm").classList.add("open")};
+$("mcancel").onclick=()=>{$("mlvm").classList.remove("open");if(!MS)go("home")};
+$("mlvm").addEventListener("click",e=>{const b=e.target.closest("[data-mlv]");if(!b)return;
+ const lv=b.dataset.mlv;$("mlvm").classList.remove("open");
+ askNew("Campo Minado",!!(MS&&MS.started&&!MS.over),()=>msStart(lv))});
+$("shop8").onclick=openShop;
+
+/* ----- meta, conquistas e desafio diario ----- */
+S.meta=Object.assign({maxTile:0,buys:0,restaCenter:0,sdDificil:0,dInsano:0,xInsano:0,
+ msDificil:0,msNoFlag:0,bestStreak:0,dailyDone:0},S.meta||{});
+S.ach=S.ach||{};S.streak=S.streak||{n:0,last:null};
+if(!S.meta.buys)S.meta.buys=Math.max(0,(S.own.b.length-1)+(S.own.p.length-1)+(S.own.k.length-1));
+if(S.st.g4.best&&S.st.g4.best.dificil!=null)S.meta.sdDificil=1;
+const totalWins=()=>["g1","g2","g3","g4","g5","g6","g7","g8"].reduce((a,g)=>a+(S.st[g].w||0),0);
+const ACH=[
+ {id:"resta-fim",ic:"★",n:"Primeira pulada",d:"Termine uma partida de Resta Um",b:30,v:()=>[S.st.g1.p,1]},
+ {id:"resta-3",ic:"◎",n:"Quase lá",d:"Termine o Resta Um com até 3 pinos",b:50,v:()=>[S.best!=null&&S.best<=3?1:0,1]},
+ {id:"resta-1",ic:"♟",n:"Gênio do tabuleiro",d:"Deixe só 1 pino no Resta Um",b:100,v:()=>[S.best===1?1:0,1]},
+ {id:"resta-centro",ic:"✦",n:"No centro!",d:"Deixe 1 pino bem no centro do Resta Um",b:150,v:()=>[S.meta.restaCenter,1]},
+ {id:"pac-win",ic:"♥",n:"Paciência de monge",d:"Vença uma partida de Paciência",b:80,v:()=>[S.st.g2.w,1]},
+ {id:"free-win",ic:"♠",n:"Liberdade total",d:"Vença uma partida de FreeCell",b:80,v:()=>[S.st.g5.w,1]},
+ {id:"sd-win",ic:"▦",n:"Mente afiada",d:"Vença um Sudoku",b:50,v:()=>[S.st.g4.w,1]},
+ {id:"sd-dificil",ic:"▩",n:"Sudoku difícil",d:"Vença um Sudoku no nível difícil",b:100,v:()=>[S.meta.sdDificil,1]},
+ {id:"tile512",ic:"▤",n:"Bloco 512",d:"Alcance o bloco 512 no 2048",b:50,v:()=>[Math.min(S.meta.maxTile,512),512]},
+ {id:"tile1024",ic:"▥",n:"Bloco 1024",d:"Alcance o bloco 1024 no 2048",b:100,v:()=>[Math.min(S.meta.maxTile,1024),1024]},
+ {id:"tile2048",ic:"▦",n:"O lendário 2048",d:"Alcance o bloco 2048",b:200,v:()=>[Math.min(S.meta.maxTile,2048),2048]},
+ {id:"dama-win",ic:"●",n:"Primeira captura",d:"Vença uma partida de Dama",b:60,v:()=>[S.st.g6.w,1]},
+ {id:"dama-insano",ic:"♛",n:"Terror das damas",d:"Vença a Dama no nível Insano",b:200,v:()=>[S.meta.dInsano,1]},
+ {id:"xadrez-win",ic:"♞",n:"Xeque-mate!",d:"Vença uma partida de Xadrez",b:60,v:()=>[S.st.g7.w,1]},
+ {id:"xadrez-insano",ic:"♚",n:"Lenda do xadrez",d:"Vença o Xadrez no nível Insano",b:250,v:()=>[S.meta.xInsano,1]},
+ {id:"campo-win",ic:"⚑",n:"Desarmador",d:"Vença uma partida de Campo Minado",b:60,v:()=>[S.st.g8.w,1]},
+ {id:"campo-dificil",ic:"✹",n:"Campo difícil",d:"Vença o Campo Minado no nível difícil",b:150,v:()=>[S.meta.msDificil,1]},
+ {id:"campo-coragem",ic:"◎",n:"Coragem pura",d:"Vença o Campo Minado sem usar bandeiras",b:100,v:()=>[S.meta.msNoFlag,1]},
+ {id:"vitorias10",ic:"✪",n:"Dez vitórias",d:"Some 10 vitórias nos jogos do hub",b:100,v:()=>[Math.min(totalWins(),10),10]},
+ {id:"moedas1000",ic:"●",n:"Cofrinho",d:"Tenha 1.000 moedas guardadas",b:50,v:()=>[Math.min(S.coins,1000),1000]},
+ {id:"loja1",ic:"◈",n:"Visual novo",d:"Compre um tema na loja",b:30,v:()=>[Math.min(S.meta.buys,1),1]},
+ {id:"loja5",ic:"◈",n:"Colecionador",d:"Compre 5 temas na loja",b:100,v:()=>[Math.min(S.meta.buys,5),5]},
+ {id:"streak3",ic:"☀",n:"Três dias seguidos",d:"Complete o desafio diário 3 dias seguidos",b:80,v:()=>[Math.min(S.meta.bestStreak,3),3]},
+ {id:"streak7",ic:"☀",n:"Semana perfeita",d:"Complete o desafio diário 7 dias seguidos",b:200,v:()=>[Math.min(S.meta.bestStreak,7),7]}
+];
+let toastQ=[],toastBusy=false;
+function hubToast(t){toastQ.push(t);if(toastBusy)return;toastBusy=true;
+ const next=()=>{const m=toastQ.shift();if(!m){toastBusy=false;return}
+  toast(m);setTimeout(next,2400)};next()}
+function achCount(){return ACH.filter(a=>S.ach[a.id]).length}
+function achBadge(){const unseen=achCount()-(S.achSeen||0),b=$("achbadge");
+ b.textContent=unseen>0?unseen:"";b.classList.toggle("on",unseen>0)}
+function hubAchCheck(){
+ const fresh=[];
+ for(const a of ACH){if(S.ach[a.id])continue;const[cur,tgt]=a.v();
+  if(cur>=tgt){S.ach[a.id]=1;S.coins+=a.b;fresh.push(a)}}
+ if(!fresh.length){achBadge();return}
+ save();upc();
+ if(!S.achInit){S.achInit=1;save();
+  const tot=fresh.reduce((x,a)=>x+a.b,0);
+  setTimeout(()=>hubToast("★ "+fresh.length+(fresh.length===1?" conquista desbloqueada":" conquistas desbloqueadas")+"! +"+tot+" moedas"),900);
+ }else fresh.forEach(a=>hubToast("★ Conquista: "+a.n+"! +"+a.b+" moedas"));
+ achBadge();
+}
+function drawAch(){$("acht").textContent="Conquistas · "+achCount()+"/"+ACH.length;
+ $("achgrid").innerHTML=ACH.map(a=>{const on=!!S.ach[a.id],[cur,tgt]=a.v();
+  const pct=Math.min(100,Math.round(cur/tgt*100));
+  return '<div class="ach'+(on?" on":"")+'"><div class="aic">'+a.ic+"</div><b>"+a.n+"</b><span>"+a.d+"</span>"+
+   (tgt>1?'<div class="achbar"><i style="width:'+pct+'%"></i></div><div class="aprog">'+cur+" / "+tgt+"</div>":"")+
+   '<div class="abonus">'+(on?"Desbloqueada · +"+a.b+" moedas":"Vale +"+a.b+" moedas")+"</div></div>"}).join("")}
+$("achbtn").onclick=()=>{drawAch();$("achov").classList.add("open");
+ S.achSeen=achCount();save();achBadge()};
+$("achx").onclick=$("achok").onclick=()=>$("achov").classList.remove("open");
+$("achov").addEventListener("click",e=>{if(e.target.id==="achov")$("achov").classList.remove("open")});
+function hubBuy(){S.meta.buys++;save();hubAchCheck()}
+function hubTile(t){if(t>S.meta.maxTile){S.meta.maxTile=t;save();hubAchCheck()}}
+
+const DPOOL=[
+ {id:"sd1",g:"g4",t:"Vença um Sudoku em qualquer nível",target:1,reward:150,kind:"win"},
+ {id:"sd2",g:"g4",t:"Vença um Sudoku médio ou difícil",target:1,reward:220,kind:"winLv",lv:["medio","dificil"]},
+ {id:"sd0",g:"g4",t:"Vença um Sudoku sem usar dicas",target:1,reward:200,kind:"sdNoHint"},
+ {id:"t512",g:"g3",t:"Alcance o bloco 512 no 2048",target:512,reward:150,kind:"tile"},
+ {id:"t1024",g:"g3",t:"Alcance o bloco 1024 no 2048",target:1024,reward:250,kind:"tile"},
+ {id:"s2000",g:"g3",t:"Faça 2.000 pontos numa partida de 2048",target:2000,reward:150,kind:"score48"},
+ {id:"r4",g:"g1",t:"Termine o Resta Um com até 4 pinos",target:1,reward:150,kind:"pegs",max:4},
+ {id:"r2",g:"g1",t:"Termine o Resta Um com até 2 pinos",target:1,reward:250,kind:"pegs",max:2},
+ {id:"k26",g:"g2",t:"Leve 26 cartas à base na Paciência",target:26,reward:150,kind:"found"},
+ {id:"f26",g:"g5",t:"Leve 26 cartas à base no FreeCell",target:26,reward:150,kind:"found"},
+ {id:"d1",g:"g6",t:"Vença uma partida de Dama",target:1,reward:200,kind:"win"},
+ {id:"x1",g:"g7",t:"Vença uma partida de Xadrez",target:1,reward:200,kind:"win"},
+ {id:"m1",g:"g8",t:"Vença o Campo Minado no Fácil",target:1,reward:150,kind:"winLv",lv:["facil"]},
+ {id:"m40",g:"g8",t:"Revele 40 casas numa partida de Campo Minado",target:40,reward:120,kind:"reveal"}
+];
+const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const todayStr=()=>dstr(new Date());
+function dailyDef(){return DPOOL.find(d=>d.id===(S.daily&&S.daily.id))||DPOOL[0]}
+function foCount(X){return X&&X.fo?X.fo.reduce((a,f)=>a+f.length,0):0}
+function dailyBase(){return{g2:foCount(typeof K!=="undefined"?K:null),
+ g5:foCount(typeof F!=="undefined"?F:null),
+ g3:typeof G!=="undefined"&&G?Math.max(...G):0,
+ g3s:typeof gsc!=="undefined"?gsc:0,
+ g8:MS?MS.opened:0}}
+function dailyInit(){const today=todayStr();
+ if(!S.daily||S.daily.date!==today){
+  let h=5381;for(const ch of today)h=((h<<5)+h^ch.charCodeAt(0))>>>0;
+  S.daily={date:today,id:DPOOL[h%DPOOL.length].id,prog:0,done:false,base:dailyBase()};
+  save()}
+ drawDaily()}
+function streakNow(){const t=todayStr(),y=dstr(new Date(Date.now()-864e5));
+ return(S.streak.last===t||S.streak.last===y)?S.streak.n:0}
+function drawDaily(){if(!S.daily)return;const d=dailyDef(),done=S.daily.done;
+ $("dtext").textContent=d.t+(done?" — concluído! Volte amanhã para o próximo.":"");
+ $("dfill").style.width=Math.min(100,Math.round(S.daily.prog/d.target*100))+"%";
+ const st=streakNow();
+ $("dmeta").textContent=(done?"✓ +"+d.reward+" moedas ganhas":"Progresso: "+Math.min(S.daily.prog,d.target)+" / "+d.target+" · vale "+d.reward+" moedas")
+  +(st>0?" · ☀ "+st+(st===1?" dia seguido":" dias seguidos"):"");
+ $("daily").classList.toggle("done",done);
+ $("dic").textContent=done?"✓":"☀"}
+$("daily").onclick=()=>go(dailyDef().g);
+function dailyComplete(){if(!S.daily||S.daily.done)return;const d=dailyDef();
+ S.daily.done=true;S.daily.prog=d.target;S.coins+=d.reward;S.meta.dailyDone++;
+ const t=todayStr(),y=dstr(new Date(Date.now()-864e5));
+ if(S.streak.last!==t){S.streak.n=S.streak.last===y?S.streak.n+1:1;S.streak.last=t}
+ if(S.streak.n>S.meta.bestStreak)S.meta.bestStreak=S.streak.n;
+ save();upc();drawDaily();
+ setTimeout(()=>{sfx("win");hubToast("☀ Desafio do dia concluído! +"+d.reward+" moedas")},700);
+ hubAchCheck()}
+function dailyProg(v){if(!S.daily||S.daily.done)return;const d=dailyDef();
+ if(v>S.daily.prog){S.daily.prog=v;save();drawDaily()}
+ if(S.daily.prog>=d.target)dailyComplete()}
+function dailyPoll(){dailyInit();if(S.daily.done)return;const d=dailyDef(),base=S.daily.base||{};
+ S.daily.last=S.daily.last||{};
+ const track=(key,cur)=>{if(S.daily.last[key]!=null&&cur<S.daily.last[key])base[key]=0;
+  S.daily.last[key]=cur;return Math.max(0,cur-(base[key]||0))};
+ if(d.kind==="tile"&&typeof G!=="undefined"&&G){const m=Math.max(...G);
+  if(S.daily.last.g3!=null&&m<S.daily.last.g3)base.g3=0;
+  S.daily.last.g3=m;if(m>(base.g3||0))dailyProg(m)}
+ else if(d.kind==="score48"&&typeof gsc!=="undefined"){dailyProg(track("g3s",gsc)?gsc:0)}
+ else if(d.kind==="found"){dailyProg(track(d.g,foCount(d.g==="g2"?K:F)))}
+ else if(d.kind==="reveal"&&MS){dailyProg(track("g8",MS.opened))}}
+function hubFinish(g,res,x){x=x||{};
+ if(g==="g1"&&x.center)S.meta.restaCenter=1;
+ if(g==="g4"&&res>0&&x.lv==="dificil")S.meta.sdDificil=1;
+ if(g==="g6"&&res>0&&x.lv==="insano")S.meta.dInsano=1;
+ if(g==="g7"&&res>0&&x.lv==="insano")S.meta.xInsano=1;
+ if(g==="g8"&&res>0&&x.lv==="dificil")S.meta.msDificil=1;
+ if(g==="g8"&&res>0&&!x.usedFlag)S.meta.msNoFlag=1;
+ if(g==="g3"&&x.tile)hubTile(x.tile);
+ save();
+ dailyInit();
+ const d=dailyDef();
+ if(!S.daily.done&&d.g===g){
+  if(d.kind==="win"&&res>0)dailyProg(1);
+  else if(d.kind==="winLv"&&res>0&&d.lv.includes(x.lv))dailyProg(1);
+  else if(d.kind==="pegs"&&x.pegs!=null&&x.pegs<=d.max)dailyProg(1);
+  else if(d.kind==="sdNoHint"&&res>0&&!x.h)dailyProg(1);
+ }
+ hubAchCheck()}
+const _go3=go;go=function(s){_go3(s);dailyInit();drawDaily();achBadge()};
+setInterval(()=>{dailyPoll();
+ if(MS&&MS.started&&!MS.over&&document.body.dataset.s==="g8"&&!document.hidden){
+  MS.t++;$("mtm").textContent=fmtT(MS.t)}},1000);
+setInterval(hubAchCheck,5000);
+function hubInit(){mflagUI();dailyInit();hubAchCheck();if(!S.achInit){S.achInit=1;save()}achBadge();drawDaily()}
+
+theme();fresh();kfresh();gfresh();ffresh();restoreGames();go("home");sndUI();drawStats();hubInit();saveGames();
 </script>
 </body>
 </html>
