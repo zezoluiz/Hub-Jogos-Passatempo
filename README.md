@@ -1,1 +1,42 @@
-# Hub-Jogos-Passatempo
+# Jogos Passatempo
+
+Hub de jogos clássicos feito para jogar no celular, num único arquivo HTML — sem instalação, sem cadastro e sem build.
+
+**Jogar agora:** https://zezoluiz.github.io/Hub-Jogos-Passatempo/
+
+## Os jogos
+
+| Jogo | O que é |
+| --- | --- |
+| **Resta Um** | Pule os pinos capturando os vizinhos até sobrar só um — no centro, o bônus é maior. |
+| **Paciência** | O clássico Klondike: organize as cartas por naipe, do Ás ao Rei. |
+| **2048** | Deslize os blocos e junte números iguais até formar o 2048. |
+| **Sudoku** | Grade 9×9 com níveis fácil, médio e difícil, notas, dica e contagem de erros. |
+| **FreeCell** | Todas as cartas à vista, com 4 células livres para desemperrar as sequências. |
+| **Dama** | Contra o computador, com regras oficiais: captura obrigatória, lei da maioria e dama voadora. |
+| **Xadrez** | Regras completas (roque, en passant, promoção) contra o computador, do fácil ao insano. |
+
+## Recursos
+
+- **Partida salva automaticamente** nos 7 jogos: feche a aba ou o navegador e continue de onde parou. Jogos com partida em andamento ganham o selo **Continuar** na tela inicial.
+- **Moedas compartilhadas**: vencer rende moedas que compram temas na loja — mesas, pinos e versos de carta.
+- **Como jogar** em cada jogo, no botão **?** do cabeçalho.
+- **Confirmação antes de descartar** uma partida em andamento ao começar outra.
+- **Desfazer** na maioria dos jogos, música ambiente e efeitos sonoros gerados por código (dá para desligar no botão ♪).
+- Progresso, moedas e temas ficam salvos no próprio navegador (`localStorage`) — nada sai do aparelho.
+
+## Como rodar localmente
+
+É um arquivo só. Baixe o `index.html` e abra no navegador, ou sirva a pasta:
+
+```bash
+python3 -m http.server 8000
+# depois abra http://localhost:8000
+```
+
+Funciona offline; a única coisa carregada da internet é a fonte (Bricolage Grotesque, via Google Fonts) — sem rede, o jogo usa a fonte padrão do aparelho.
+
+## Estrutura
+
+- `index.html` — o hub inteiro: telas, os 7 jogos, loja, som e salvamento.
+- `README.md` — este arquivo.

@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Resta Um</title>
+<title>Jogos Passatempo</title>
+<meta name="description" content="Hub de jogos clássicos para o celular: Resta Um, Paciência, 2048, Sudoku, FreeCell, Dama e Xadrez. Moedas, temas, música e partida salva automaticamente.">
+<meta name="theme-color" content="#191430">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d2354'/%3E%3Ccircle cx='24' cy='24' r='11' fill='%237cf0c8'/%3E%3Ccircle cx='42' cy='42' r='11' fill='%23ffc857'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#191430;--bg2:#2d2354;--ink:#f5f1ff;--mute:#a9a0cf;--coin:#ffc857;--acc:#7cf0c8;--sf:#272047;--plate:#3a3361;--rim:#53498a;--hole:#201a3b;--p1:#d9f2ff;--p2:#4aa3df;--clip:none;
@@ -153,11 +156,21 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 .card .sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--mute);transition:left .2s}
 .card .sw[aria-checked=true]{background:var(--acc)}
 .card .sw[aria-checked=true]::after{left:28px;background:#0f2b22}
+
+.help{width:36px;height:36px;font-size:18px;font-weight:800;margin-left:10px;flex:none}
+.tile .cont{display:none;background:var(--acc);color:#0f2b22;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;vertical-align:3px;margin-left:8px;letter-spacing:.02em}
+.tile .cont.on{display:inline-block}
+.helpbody{color:var(--mute);font-size:16px;line-height:1.55}
+.helpbody p{margin:0 0 10px}
+.helpbody ul{margin:0 0 10px;padding-left:20px}
+.helpbody li{margin:4px 0}
+.helpbody b{color:var(--ink)}
+.helpok{width:100%;margin-top:14px;padding:14px;border-radius:16px;font-weight:700;font-size:16px;background:var(--acc);color:#0f2b22}
 </style>
 </head>
 <body data-s="home">
 <div id="g1" class="scr">
-<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Resta Um</h1><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
+<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Resta Um</h1><button class="back help" data-help="g1" aria-label="Como jogar Resta Um">?</button><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
 <div class="stats">
   <div class="stat"><b id="pegs">32</b><span>pinos</span></div>
   <div class="stat"><b id="score">0</b><span>pontos</span></div>
@@ -177,13 +190,13 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 
 </div>
 <div id="g2" class="scr">
-<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Paciência</h1><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
+<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Paciência</h1><button class="back help" data-help="g2" aria-label="Como jogar Paciência">?</button><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
 <div class="stats"><div class="stat"><b id="kfo">0</b><span>cartas na base</span></div><div class="stat"><b id="ksc">0</b><span>pontos</span></div></div>
 <div class="kbd" id="kboard"></div>
 <div class="bar"><button id="kundo">Desfazer</button><button id="knew">Nova partida</button><button id="shop2" class="pri">Loja</button></div>
 </div>
 <div id="g7" class="scr">
-<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Xadrez</h1><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
+<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Xadrez</h1><button class="back help" data-help="g7" aria-label="Como jogar Xadrez">?</button><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
 <div class="stats"><div class="stat"><b id="xmvn">1</b><span>lance</span></div><div class="stat"><b id="xlvn">–</b><span>nível</span></div></div>
 <main><div><div class="dbd" id="xbd"></div><div class="dth" id="xth"></div></div></main>
 <div class="bar"><button id="xundo">Desfazer</button><button id="xnew" class="pri">Nova partida</button></div>
@@ -191,7 +204,7 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 <div class="ov mid" id="xlvm"><div class="card"><h2>Xadrez</h2><p>Você joga de brancas</p><button data-xlv="facil">Fácil · até 50 moedas</button><button data-xlv="medio">Médio · até 150 moedas</button><button data-xlv="dificil">Difícil · até 300 moedas</button><button data-xlv="insano">Insano · até 800 moedas</button><button id="xc">Cancelar</button></div></div>
 <div class="ov mid" id="xend"><div class="card"><h2 id="xtt"></h2><p id="xsub"></p><div class="big" id="xpts"></div><p>moedas ganhas</p><button class="pri" id="xagain">Nova partida</button><button data-go="home">Menu de jogos</button></div></div>
 <div id="g6" class="scr">
-<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Dama</h1><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
+<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Dama</h1><button class="back help" data-help="g6" aria-label="Como jogar Dama">?</button><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
 <div class="stats"><div class="stat"><b id="dme">12</b><span>suas peças</span></div><div class="stat"><b id="dpc">12</b><span>do computador</span></div><div class="stat"><b id="dlvn">–</b><span>nível</span></div></div>
 <main><div><div class="dbd" id="dbd"></div><div class="dth" id="dth"></div></div></main>
 <div class="bar"><button id="dundo">Desfazer</button><button id="dnew" class="pri">Nova partida</button></div>
@@ -199,14 +212,14 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 <div class="ov mid" id="dlvm"><div class="card"><h2>Dama</h2><p>Capturas obrigatórias, lei da maioria e dama voadora</p><button data-dlv="medio">Médio · até 100 moedas</button><button data-dlv="dificil">Difícil · até 250 moedas</button><button data-dlv="insano">Insano · até 600 moedas</button><button id="dc">Cancelar</button></div></div>
 <div class="ov mid" id="dend"><div class="card"><h2 id="dtt"></h2><p id="dsub"></p><div class="big" id="dpts"></div><p>moedas ganhas</p><button class="pri" id="dagain">Nova partida</button><button data-go="home">Menu de jogos</button></div></div>
 <div id="g5" class="scr">
-<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>FreeCell</h1><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
+<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>FreeCell</h1><button class="back help" data-help="g5" aria-label="Como jogar FreeCell">?</button><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
 <div class="stats"><div class="stat"><b id="ffo">0</b><span>cartas na base</span></div><div class="stat"><b id="fmv">0</b><span>jogadas</span></div></div>
 <div class="kbd fc" id="fboard"></div>
 <div class="bar"><button id="fundo">Desfazer</button><button id="fnew">Nova partida</button><button id="shop5" class="pri">Loja</button></div>
 </div>
 <div class="ov mid" id="fend"><div class="card"><h2>Você venceu!</h2><p id="fmvs"></p><div class="big" id="fpts"></div><p>moedas ganhas</p><button class="pri" id="fagain">Nova partida</button><button data-go="home">Menu de jogos</button></div></div>
 <div id="g4" class="scr">
-<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Sudoku</h1><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
+<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>Sudoku</h1><button class="back help" data-help="g4" aria-label="Como jogar Sudoku">?</button><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
 <div class="stats"><div class="stat"><b id="sde">0</b><span>erros</span></div><div class="stat"><b id="sdt">0:00</b><span>tempo</span></div><div class="stat"><b id="sdl">–</b><span>nível</span></div></div>
 <main><div class="sdk" id="sdk"></div></main>
 <div class="np" id="np"></div>
@@ -215,7 +228,7 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 <div class="ov mid" id="sdlv"><div class="card"><h2>Sudoku</h2><p>Escolha o nível</p><button data-lv="facil">Fácil · até 100 moedas</button><button data-lv="medio">Médio · até 200 moedas</button><button data-lv="dificil">Difícil · até 350 moedas</button><button id="sdc">Cancelar</button></div></div>
 <div class="ov mid" id="sdend"><div class="card"><h2>Resolvido!</h2><p id="sdtm"></p><div class="big" id="sdp"></div><p>moedas ganhas</p><button class="pri" id="sdagain">Nova partida</button><button data-go="home">Menu de jogos</button></div></div>
 <div id="g3" class="scr">
-<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>2048</h1><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
+<header><button class="back" data-go="home" aria-label="Voltar">‹</button><h1>2048</h1><button class="back help" data-help="g3" aria-label="Como jogar 2048">?</button><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
 <div class="stats"><div class="stat"><b id="gsc">0</b><span>pontos</span></div><div class="stat"><b id="gbs">0</b><span>recorde</span></div></div>
 <main><div class="b48" id="gb"></div></main>
 <div class="bar"><button id="gundo">Desfazer</button><button id="gnew">Nova partida</button><button id="shop3" class="pri">Loja</button></div>
@@ -224,13 +237,13 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 <div id="home" class="scr">
 <header><h1>Jogos</h1><button class="back snd" data-snd aria-label="Som">♪</button><div class="coins"><i></i><span class="cn">0</span></div></header>
 <main class="hm">
-<button class="tile" data-go="g1"><div class="art a1"></div><div><b>Resta Um</b><span>Pule os pinos até sobrar só um</span></div></button>
-<button class="tile" data-go="g2"><div class="art a2"><div class="cd back"></div><div class="cd">A♠</div></div><div><b>Paciência</b><span>Organize as cartas por naipe, de A a K</span></div></button>
-<button class="tile" data-go="g3"><div class="art a3"><i style="background:hsl(278 62% 55%)">2</i><i style="background:hsl(306 62% 54%)">4</i><i style="background:hsl(334 62% 52%)">8</i><i style="background:hsl(2 62% 50%)">16</i></div><div><b>2048</b><span>Deslize e junte os números iguais</span></div></button>
-<button class="tile" data-go="g4"><div class="art a4"><i>5</i><i>3</i><i></i><i></i><i>7</i><i></i><i>6</i><i></i><i>9</i></div><div><b>Sudoku</b><span>Complete a grade sem repetir números</span></div></button>
-<button class="tile" data-go="g5"><div class="art a5"><i></i><i></i><i></i><i></i><b class="cd r">K♥</b></div><div><b>FreeCell</b><span>Todas as cartas à vista, use as 4 células livres</span></div></button>
-<button class="tile" data-go="g6"><div class="art a6"></div><div><b>Dama</b><span>Contra o computador, com regras oficiais</span></div></button>
-<button class="tile" data-go="g7"><div class="art a7">&#x265E;&#xFE0E;</div><div><b>Xadrez</b><span>Regras completas, do fácil ao insano</span></div></button>
+<button class="tile" data-go="g1"><div class="art a1"></div><div><b>Resta Um<span class="cont">Continuar</span></b><span>Pule os pinos até sobrar só um</span></div></button>
+<button class="tile" data-go="g2"><div class="art a2"><div class="cd back"></div><div class="cd">A♠</div></div><div><b>Paciência<span class="cont">Continuar</span></b><span>Organize as cartas por naipe, de A a K</span></div></button>
+<button class="tile" data-go="g3"><div class="art a3"><i style="background:hsl(278 62% 55%)">2</i><i style="background:hsl(306 62% 54%)">4</i><i style="background:hsl(334 62% 52%)">8</i><i style="background:hsl(2 62% 50%)">16</i></div><div><b>2048<span class="cont">Continuar</span></b><span>Deslize e junte os números iguais</span></div></button>
+<button class="tile" data-go="g4"><div class="art a4"><i>5</i><i>3</i><i></i><i></i><i>7</i><i></i><i>6</i><i></i><i>9</i></div><div><b>Sudoku<span class="cont">Continuar</span></b><span>Complete a grade sem repetir números</span></div></button>
+<button class="tile" data-go="g5"><div class="art a5"><i></i><i></i><i></i><i></i><b class="cd r">K♥</b></div><div><b>FreeCell<span class="cont">Continuar</span></b><span>Todas as cartas à vista, use as 4 células livres</span></div></button>
+<button class="tile" data-go="g6"><div class="art a6"></div><div><b>Dama<span class="cont">Continuar</span></b><span>Contra o computador, com regras oficiais</span></div></button>
+<button class="tile" data-go="g7"><div class="art a7">&#x265E;&#xFE0E;</div><div><b>Xadrez<span class="cont">Continuar</span></b><span>Regras completas, do fácil ao insano</span></div></button>
 </main>
 <div class="bar"><button id="shop0" class="pri">Loja de temas</button></div>
 </div>
@@ -254,6 +267,17 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
   <div class="items" id="items"></div>
 </div></div>
 
+
+<div class="ov" id="helpov"><div class="sheet">
+  <div class="top"><h2 id="helpt"></h2><button class="x" id="helpx" aria-label="Fechar">✕</button></div>
+  <div class="helpbody" id="helpb"></div>
+  <button class="helpok" id="helpok">Entendi, voltar ao jogo</button>
+</div></div>
+<div class="ov mid" id="cfmov"><div class="card">
+  <h2>Nova partida?</h2><p id="cfmp"></p>
+  <button class="pri" id="cfmy">Sim, começar do zero</button>
+  <button id="cfmn">Cancelar e continuar</button>
+</div></div>
 <script>
 const BT={
  noite:{n:"Noite",c:0,plate:"#3a3361",rim:"#53498a",hole:"#201a3b"},
@@ -281,6 +305,7 @@ const ok=(r,c)=>r>=0&&r<7&&c>=0&&c<7&&((r>=2&&r<=4)||(c>=2&&c<=4));
 let b,sel,score,moves,chain,last,hist,over,tab="b";
 
 function fresh(){
+ rpaid=false;
  b=[];for(let r=0;r<7;r++)for(let c=0;c<7;c++)b.push(ok(r,c)?1:-1);
  b[24]=0;sel=null;score=0;moves=0;chain=0;last=null;hist=[];over=false;
  $("end").classList.remove("open");render();
@@ -330,6 +355,7 @@ $("grid").addEventListener("click",e=>{
  }
 });
 function finish(){
+ if(rpaid)return;rpaid=true;
  const n=b.filter(v=>v===1).length;
  let bonus=({1:500,2:200,3:100,4:50})[n]||0;
  if(n===1&&b[24]===1)bonus+=300;
@@ -713,7 +739,7 @@ $("sdr").onclick=()=>{
 $("sdh").onclick=sdhint;
 $("sdnew").onclick=()=>$("sdlv").classList.add("open");
 $("sdagain").onclick=()=>{$("sdend").classList.remove("open");$("sdlv").classList.add("open")};
-$("sdlv").addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(b)setTimeout(()=>sdstart(b.dataset.lv),30)});
+$("sdlv").addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b)return;const lv=b.dataset.lv;$("sdlv").classList.remove("open");askNew("Sudoku",!!(SD&&!SD.done&&(SD.e||SD.h||SD.v.some((x,i)=>x&&!SD.g[i])||SD.n.some(x=>x))),()=>setTimeout(()=>sdstart(lv),30))});
 $("sdc").onclick=()=>{$("sdlv").classList.remove("open");if(!SD)go("home")};
 setInterval(()=>{if(SD&&!SD.done&&!document.hidden&&document.body.dataset.s==="g4"){SD.t++;$("sdt").textContent=fmt(SD.t)}},1000);
 document.addEventListener("keydown",e=>{
@@ -963,7 +989,7 @@ $("dundo").onclick=()=>{
  if(!dh.length||dbusy||dover)return;
  const o=dh.pop();DB=o.b;dq=o.q;dlast=[];dsel=-1;du=true;drender();
 };
-$("dlvm").addEventListener("click",e=>{const b=e.target.closest("[data-dlv]");if(b)dstart(b.dataset.dlv)});
+$("dlvm").addEventListener("click",e=>{const b=e.target.closest("[data-dlv]");if(!b)return;const lv=b.dataset.dlv;$("dlvm").classList.remove("open");askNew("Dama",!!(DB&&!dover&&dh.length),()=>dstart(lv))});
 $("dnew").onclick=()=>$("dlvm").classList.add("open");
 $("dagain").onclick=()=>{$("dend").classList.remove("open");$("dlvm").classList.add("open")};
 $("dc").onclick=()=>{$("dlvm").classList.remove("open");if(!DB)go("home")};
@@ -1163,7 +1189,7 @@ $("xundo").onclick=()=>{
  if(!xh.length||xbusy||xover)return;
  const o=xh.pop();XS=o.s;xrep=o.r;xlast=o.l;xsel=-1;xu=true;xrender();
 };
-$("xlvm").addEventListener("click",e=>{const b=e.target.closest("[data-xlv]");if(b)xstart(b.dataset.xlv)});
+$("xlvm").addEventListener("click",e=>{const b=e.target.closest("[data-xlv]");if(!b)return;const lv=b.dataset.xlv;$("xlvm").classList.remove("open");askNew("Xadrez",!!(XS&&!xover&&xh.length),()=>xstart(lv))});
 $("xnew").onclick=()=>$("xlvm").classList.add("open");
 $("xagain").onclick=()=>{$("xend").classList.remove("open");$("xlvm").classList.add("open")};
 $("xc").onclick=()=>{$("xlvm").classList.remove("open");if(!XS)go("home")};
@@ -1278,7 +1304,96 @@ function xai(st,lv){
  }
  return best;
 }
-theme();fresh();kfresh();gfresh();ffresh();go("home");sndUI();
+
+/* ===== Pacote 1: salvar/continuar, confirmacao e como jogar ===== */
+let rpaid=false;
+const SAVEK="hubjogos-save-v1";
+let lastSnap="",cfmAct=null;
+function snapshot(){
+ return{v:1,
+  g1:(moves>0&&!rpaid)?{b,score,moves,chain,last,sel,hist,over}:null,
+  g2:((khist.length||kscore>0)&&!kwon)?{K,kscore,khist,kpaid,ksel}:null,
+  g3:(ghist.length&&!gover)?{G,gsc,ghist,gpaid,gwon}:null,
+  g4:(SD&&!SD.done)?{SD,ssel,snote}:null,
+  g5:(fmoves>0&&!fwon)?{F,fhist,fmoves,fsel}:null,
+  g6:(DB&&!dover)?{b:[...DB],dlv,dq,dh:dh.map(o=>({b:[...o.b],q:o.q})),dlast,dsel,du,busy:dbusy}:null,
+  g7:(XS&&!xover)?{XS:{b:[...XS.b],side:XS.side,cas:XS.cas,ep:XS.ep,half:XS.half},xlv,
+    xh:xh.map(o=>({s:{b:[...o.s.b],side:o.s.side,cas:o.s.cas,ep:o.s.ep,half:o.s.half},r:o.r,l:o.l})),
+    xlast,xsel,xu,xrep}:null};
+}
+function badges(s){
+ document.querySelectorAll(".tile[data-go]").forEach(t=>{
+  const c=t.querySelector(".cont");if(c)c.classList.toggle("on",!!s[t.dataset.go]);
+ });
+}
+function saveGames(){
+ try{
+  const s=JSON.stringify(snapshot());
+  if(s!==lastSnap){lastSnap=s;localStorage.setItem(SAVEK,s);badges(JSON.parse(s))}
+ }catch(e){}
+}
+function restoreGames(){
+ let s=null;try{s=JSON.parse(localStorage.getItem(SAVEK)||"null")}catch(e){}
+ if(!s||s.v!==1){badges(snapshot());return}
+ try{if(s.g1&&s.g1.b.length===49){b=s.g1.b.slice();score=s.g1.score;moves=s.g1.moves;chain=s.g1.chain;
+   last=s.g1.last;sel=s.g1.sel;hist=s.g1.hist||[];over=!!s.g1.over;rpaid=false;render();
+   if(over)setTimeout(finish,400)}}catch(e){}
+ try{if(s.g2&&s.g2.K){K=s.g2.K;kscore=s.g2.kscore;khist=s.g2.khist||[];kpaid=!!s.g2.kpaid;
+   ksel=s.g2.ksel||null;kwon=false;kbusy=false;krender();
+   if(K.fo.every(f=>f.length===13))setTimeout(kwin,400);else kauto()}}catch(e){}
+ try{if(s.g3&&s.g3.G.length===16){G=s.g3.G.slice();gsc=s.g3.gsc;ghist=s.g3.ghist||[];
+   gpaid=!!s.g3.gpaid;gwon=!!s.g3.gwon;gover=false;gnew=-1;gmg=[];grender()}}catch(e){}
+ try{if(s.g4&&s.g4.SD&&s.g4.SD.v.length===81){SD=s.g4.SD;ssel=s.g4.ssel;snote=!!s.g4.snote;sdrender()}}catch(e){}
+ try{if(s.g5&&s.g5.F){F=s.g5.F;fhist=s.g5.fhist||[];fmoves=s.g5.fmoves;fsel=s.g5.fsel||null;
+   fwon=false;fbusy=false;frender();
+   if(F.fo.every(f=>f.length===13))setTimeout(fwin,400);else fauto()}}catch(e){}
+ try{if(s.g6&&s.g6.b.length===64){DB=Int8Array.from(s.g6.b);dlv=s.g6.dlv;dq=s.g6.dq;
+   dh=(s.g6.dh||[]).map(o=>({b:Int8Array.from(o.b),q:o.q}));dlast=s.g6.dlast||[];
+   dsel=s.g6.dsel;du=!!s.g6.du;dover=false;dbusy=!!s.g6.busy;drender();
+   if(dbusy){$("dth").textContent="O computador está pensando…";setTimeout(dreply,400)}}}catch(e){}
+ try{if(s.g7&&s.g7.XS&&s.g7.XS.b.length===64){XS={b:Int8Array.from(s.g7.XS.b),side:s.g7.XS.side,
+   cas:s.g7.XS.cas,ep:s.g7.XS.ep,half:s.g7.XS.half};xlv=s.g7.xlv;
+   xh=(s.g7.xh||[]).map(o=>({s:{b:Int8Array.from(o.s.b),side:o.s.side,cas:o.s.cas,ep:o.s.ep,half:o.s.half},r:o.r,l:o.l}));
+   xlast=s.g7.xlast||[];xsel=s.g7.xsel;xu=!!s.g7.xu;xrep=s.g7.xrep||{};xover=false;
+   xbusy=XS.side===-1;xrender();if(xbusy)setTimeout(xreply,400)}}catch(e){}
+ lastSnap=JSON.stringify(snapshot());badges(snapshot());
+}
+function askNew(name,prog,act,extra){
+ if(!prog){act();return}
+ $("cfmp").textContent="Você tem uma partida de "+name+" em andamento. Começar uma nova apaga esse progresso."+(extra||"");
+ cfmAct=act;$("cfmov").classList.add("open");
+}
+$("cfmy").onclick=()=>{$("cfmov").classList.remove("open");const a=cfmAct;cfmAct=null;if(a)a();setTimeout(saveGames,80)};
+$("cfmn").onclick=()=>{$("cfmov").classList.remove("open");cfmAct=null};
+$("cfmov").addEventListener("click",e=>{if(e.target.id==="cfmov")$("cfmn").click()});
+$("reset").onclick=()=>askNew("Resta Um",moves>0&&!over,fresh);
+$("knew").onclick=()=>askNew("Paciência",(khist.length||kscore>0)&&!kwon,kfresh," As moedas dos pontos já feitos são creditadas ao abandonar.");
+$("gnew").onclick=()=>askNew("2048",ghist.length&&!gover,gfresh," As moedas dos pontos já feitos são creditadas ao abandonar.");
+$("fnew").onclick=()=>askNew("FreeCell",fmoves>0&&!fwon,ffresh);
+const HELP={
+ g1:{t:"Como jogar · Resta Um",h:"<p><b>Objetivo:</b> deixar só <b>1 pino</b> no tabuleiro — se for no centro, o bônus é ainda maior.</p><ul><li>Toque num pino e depois num buraco vazio a duas casas de distância: o pino <b>pula</b> por cima do vizinho e captura ele.</li><li>Só vale pular na horizontal ou na vertical, nunca na diagonal.</li><li>Puladas em sequência com o mesmo pino rendem pontos extras.</li></ul><p>Quanto menos pinos sobrarem, maior o bônus em moedas. <b>Desfazer</b> volta a última pulada. A partida salva sozinha: pode fechar e continuar depois.</p>"},
+ g2:{t:"Como jogar · Paciência",h:"<p><b>Objetivo:</b> montar as 4 bases por naipe, do <b>Ás ao Rei</b>.</p><ul><li>Toque numa carta (ou sequência) para selecionar e toque no destino para mover.</li><li>Na mesa, empilhe em ordem decrescente alternando as cores: vermelho sobre preto, preto sobre vermelho.</li><li>Só o <b>Rei</b> pode ocupar uma coluna vazia.</li><li>Toque duas vezes numa carta para mandá-la direto à base, se der.</li><li>Toque no monte para virar uma carta; quando ele acabar, toque de novo para reembaralhar o descarte.</li></ul><p>Virar cartas e subir para a base rende pontos, que viram moedas ao vencer ou ao começar outra partida. <b>Desfazer</b> volta a última jogada e a partida salva sozinha.</p>"},
+ g3:{t:"Como jogar · 2048",h:"<p><b>Objetivo:</b> juntar números iguais até formar o bloco <b>2048</b> — e continuar além dele.</p><ul><li><b>Deslize</b> o dedo (ou use as setas do teclado) para mover todos os blocos de uma vez.</li><li>Dois blocos iguais que se encostam viram um só, com o dobro do valor.</li><li>A cada movimento entra um bloco novo, 2 ou 4. Se o tabuleiro encher sem movimentos possíveis, acaba.</li></ul><p>Os pontos viram moedas no fim do jogo ou ao começar outra partida. <b>Desfazer</b> volta o último movimento e a partida salva sozinha.</p>"},
+ g4:{t:"Como jogar · Sudoku",h:"<p><b>Objetivo:</b> preencher a grade com números de <b>1 a 9</b> sem repetir nenhum número na mesma linha, coluna ou bloco 3×3.</p><ul><li>Toque numa casa e depois no número para preencher. Número errado conta como <b>erro</b> e fica vermelho.</li><li><b>Notas</b> liga o modo de anotação: marque os candidatos de cada casa sem valer como jogada.</li><li><b>Apagar</b> limpa a casa selecionada e <b>Dica</b> revela o número certo dela.</li></ul><p>Erros e dicas diminuem as moedas do prêmio. O tempo conta só com o jogo aberto, e a partida salva sozinha.</p>"},
+ g5:{t:"Como jogar · FreeCell",h:"<p><b>Objetivo:</b> montar as 4 bases por naipe, do <b>Ás ao Rei</b>. Todas as cartas começam viradas para cima.</p><ul><li>Toque numa carta (ou sequência) para selecionar e toque no destino para mover.</li><li>Na mesa, empilhe em ordem decrescente alternando as cores.</li><li>As <b>4 células livres</b> no topo guardam uma carta cada — use para desemperrar sequências.</li><li>Sequências longas só se movem de uma vez se houver células livres e colunas vazias suficientes.</li><li>Toque duas vezes numa carta para mandá-la direto à base, se der.</li></ul><p>Quanto menos jogadas, mais moedas ao vencer. <b>Desfazer</b> volta a última jogada e a partida salva sozinha.</p>"},
+ g6:{t:"Como jogar · Dama",h:"<p><b>Objetivo:</b> capturar todas as peças do computador ou deixá-lo sem jogadas. Você joga com as peças claras, que sobem no tabuleiro.</p><ul><li>Toque numa peça sua e depois numa casa destacada para mover. Peças comuns andam 1 casa na diagonal, para a frente.</li><li><b>Captura é obrigatória</b> e vale a <b>lei da maioria</b>: se der para capturar mais peças num caminho, você é obrigado a seguir por ele. Peças que podem capturar ficam destacadas em dourado.</li><li>Quem chega à última fileira vira <b>dama</b> (coroa): anda e captura a qualquer distância na diagonal, a chamada dama voadora.</li></ul><p>Vencer rende moedas conforme o nível; usar <b>Desfazer</b> corta o prêmio pela metade. A partida salva sozinha.</p>"},
+ g7:{t:"Como jogar · Xadrez",h:"<p><b>Objetivo:</b> dar <b>xeque-mate</b> no rei do computador. Você joga de <b>brancas</b> e começa.</p><ul><li>Toque numa peça sua para ver os destinos possíveis e toque no destino para mover.</li><li>Valem todas as regras: roque, captura en passant e promoção do peão — por enquanto a promoção é <b>automática para dama</b>.</li><li>Empate por afogamento, repetição de posição, regra dos 50 lances ou material insuficiente.</li></ul><p>Vencer rende moedas conforme o nível; usar <b>Desfazer</b> corta o prêmio pela metade. A partida salva sozinha.</p>"}
+};
+document.addEventListener("click",e=>{
+ const h=e.target.closest("[data-help]");if(!h)return;
+ const d=HELP[h.dataset.help];if(!d)return;
+ $("helpt").textContent=d.t;$("helpb").innerHTML=d.h;$("helpov").classList.add("open");
+});
+$("helpx").onclick=$("helpok").onclick=()=>$("helpov").classList.remove("open");
+$("helpov").addEventListener("click",e=>{if(e.target.id==="helpov")$("helpov").classList.remove("open")});
+const _go=go;go=function(s){_go(s);saveGames()};
+setInterval(saveGames,400);
+document.addEventListener("click",()=>setTimeout(saveGames,80));
+document.addEventListener("keydown",()=>setTimeout(saveGames,80));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saveGames()});
+window.addEventListener("beforeunload",saveGames);
+
+theme();fresh();kfresh();gfresh();ffresh();restoreGames();go("home");sndUI();saveGames();
 </script>
 </body>
 </html>
