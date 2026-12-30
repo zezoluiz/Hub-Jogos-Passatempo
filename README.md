@@ -23,6 +23,10 @@ Hub de jogos clássicos feito para jogar no celular, num único arquivo HTML —
 - **Como jogar** em cada jogo, no botão **?** do cabeçalho.
 - **Confirmação antes de descartar** uma partida em andamento ao começar outra.
 - **Desfazer** na maioria dos jogos, música ambiente e efeitos sonoros gerados por código (dá para desligar no botão ♪).
+- **IA sem congelar a tela**: na Dama e no Xadrez (inclusive no nível Insano) o computador pensa em segundo plano (Web Worker) — dá para abrir a ajuda, voltar ao menu e até desfazer enquanto ele pensa.
+- **Promoção com escolha** no Xadrez: dama, torre, bispo ou cavalo.
+- **Estatísticas por jogo** na tela inicial: partidas, vitórias, recordes e melhor tempo do Sudoku.
+- **Acessibilidade**: zoom liberado, tabuleiros e cartas operáveis por teclado (Tab, setas, Enter/Espaço) com rótulos em português para leitor de tela.
 - Progresso, moedas e temas ficam salvos no próprio navegador (`localStorage`) — nada sai do aparelho.
 
 ## Como rodar localmente
