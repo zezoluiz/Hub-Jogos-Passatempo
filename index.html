@@ -6,6 +6,19 @@
 <title>Jogos Passatempo</title>
 <meta name="description" content="Jogos Passatempo: 8 clássicos para jogar no celular — Resta Um, Paciência, 2048, Sudoku, FreeCell, Dama, Xadrez e Campo Minado. Partida salva, moedas, loja, desafio do dia e conquistas.">
 <meta name="theme-color" content="#191430">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Passatempo">
+<script>/* Pacote 5: casca PWA so quando servido por http(s). Aberto como
+   arquivo (file://), o jogo segue igual, sem manifest nem service worker. */
+if(/^https?:$/.test(location.protocol)){
+ var _l=function(rel,href,sizes){var e=document.createElement("link");e.rel=rel;e.href=href;
+  if(sizes)e.sizes=sizes;document.head.appendChild(e)};
+ _l("manifest","manifest.webmanifest");
+ _l("icon","icons/icon.svg");
+ _l("apple-touch-icon","icons/icon.svg");
+}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d2354'/%3E%3Ccircle cx='24' cy='24' r='11' fill='%237cf0c8'/%3E%3Ccircle cx='42' cy='42' r='11' fill='%23ffc857'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
 <style>
@@ -98,7 +111,7 @@ body[data-s="g1"] #g1,body[data-s="g2"] #g2,body[data-s="g3"] #g3,body[data-s="g
 .kc .tl{position:absolute;left:calc(var(--cw)*.07);top:calc(var(--cw)*.04);font-size:calc(var(--cw)*.3);line-height:1.2;white-space:nowrap}
 .kc .ct{position:absolute;right:calc(var(--cw)*.08);bottom:calc(var(--cw)*.02);font-size:calc(var(--cw)*.55);line-height:1}
 .ph.r{color:#d6334a99}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 17px;border-radius:22px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:min(92vw,440px);text-align:center;line-height:1.35}
 .toast.on{opacity:1}
 #g3{touch-action:none}
 .a3{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px;background:var(--plate);margin:4px}
@@ -528,7 +541,7 @@ button:active{transform:scale(.97)}
 .pc.ai{border-color:color-mix(in srgb,var(--ink) 55%,transparent)}
 .dbd,.b48,.msb{border-radius:16px}
 .sq.lm{box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--coin) 22%,transparent)}
-.xp.me{text-shadow:0 0 2px var(--p2),0 1px 3px rgba(0,0,0,.55)}
+.xp.me{text-shadow:0 0 2px var(--p2),0 0 3px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.7)}
 .xp.ai{text-shadow:0 0 2px var(--cardbg),0 0 5px var(--cardbg),0 1px 3px rgba(0,0,0,.5)}
 /* 2048 / sudoku / campo: numeros e grades legiveis */
 .gc{box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
@@ -685,6 +698,86 @@ button.coins:active{transform:scale(.96)}
  .tabs button{font-size:13.5px;padding:11px 1px}
  #g4 .bar button,#g8 .bar button{font-size:13.5px;padding:12px 2px}
 }
+/* ===== Pacote 5: instalar, backup e desafiar por link =====
+   Mesma identidade do hub: cartoes --sf, destaque --acc, dourado
+   --coin so para o desafio (par do desafio do dia, sem confundir). */
+#home .bar button{font-size:14.5px;white-space:nowrap;padding:14px 4px}
+.actrow{display:flex;gap:10px}
+.actrow button{flex:1;background:var(--sf);border:1px solid var(--line,transparent);
+ border-radius:18px;padding:13px 10px;font-weight:800;font-size:15.5px;min-height:52px}
+.actrow button:active{transform:scale(.985)}
+.instcard{display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,
+ color-mix(in srgb,var(--acc) 22%,var(--sf)),var(--sf) 65%);border-radius:22px;
+ padding:13px 14px;text-align:left;width:100%}
+.insttop{display:flex;align-items:center;gap:12px}
+.instbot{display:flex;align-items:center;gap:12px}
+.instbot span{flex:1;min-width:0;font-size:13.5px;color:var(--mute);line-height:1.4}
+.instcard .iic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+ font-size:23px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acctxt,var(--acc))}
+.instcard b{display:block;font-size:16.5px;font-weight:800}
+.instcard span{display:block;font-size:13.5px;color:var(--mute);line-height:1.35;margin-top:1px}
+.instcard .igo{flex:none;background:var(--acc);color:var(--onacc,#0f2b22);font-weight:800;
+ border-radius:13px;padding:11px 14px;font-size:14.5px;min-height:46px}
+.instcard .ix{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);
+ font-size:16px;position:relative}
+.instcard .ix::after{content:"";position:absolute;inset:-4px}
+.updbanner{position:fixed;left:12px;right:12px;bottom:calc(104px + env(safe-area-inset-bottom,0px));
+ max-width:456px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:20px;
+ padding:13px 14px;display:none;align-items:center;gap:11px;z-index:12;
+ box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.updbanner.on{display:flex}
+.updbanner b{display:block;font-size:15.5px}
+.updbanner span{display:block;font-size:13px;opacity:.75;line-height:1.3}
+.updbanner .upok{flex:none;background:var(--acc);color:#0f2b22;font-weight:800;border-radius:13px;
+ padding:11px 15px;min-height:46px;font-size:14.5px}
+.updbanner .upx{flex:none;background:transparent;color:inherit;font-weight:700;padding:11px 6px;
+ min-height:46px;font-size:14px;opacity:.75}
+.chalpill{display:none;align-items:center;gap:9px;width:min(92vw,440px);margin:2px auto 0;
+ background:color-mix(in srgb,var(--coin) 18%,var(--sf));
+ border:1px solid color-mix(in srgb,var(--coin) 50%,transparent);
+ border-radius:99px;padding:6px 6px 6px 15px;font-size:13.5px;font-weight:700}
+.chalpill.on{display:flex}
+.chalpill span{flex:1;min-width:0;line-height:1.3}
+.chalpill button{flex:none;background:var(--coin);color:#3a2800;font-weight:800;border-radius:99px;
+ padding:9px 14px;min-height:40px;font-size:13.5px}
+.bar button.chalbtn{flex:1.15}
+.bar button.chalico{flex:none;width:52px;font-size:19px;padding:12px 0}
+.bksec{margin:0 0 18px}
+.bksec h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.bksec p{margin:0 0 10px;color:var(--mute);font-size:14px;line-height:1.45}
+.bksec .bkrow{display:flex;gap:9px}
+.bksec .bkrow button{flex:1;background:var(--sf);border-radius:15px;padding:13px 8px;
+ font-weight:800;font-size:14.5px;min-height:50px}
+.bksec .bkrow button.pri{background:var(--acc);color:var(--onacc,#0f2b22)}
+.bksec textarea{width:100%;background:var(--sf);color:var(--ink);border:1px solid var(--line,transparent);
+ border-radius:15px;padding:12px;font:inherit;font-size:13px;min-height:74px;resize:vertical;
+ user-select:text;-webkit-user-select:text}
+.bkerr{display:none;background:color-mix(in srgb,#ff6b81 20%,var(--sf));
+ border:1px solid color-mix(in srgb,#ff6b81 55%,transparent);border-radius:15px;
+ padding:11px 13px;font-size:14px;line-height:1.45;margin:0 0 12px}
+.bkerr.on{display:block}
+.bksum{text-align:left;background:var(--sf);border-radius:16px;padding:13px 15px;margin:12px 0 2px}
+.bksum div{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:14.5px}
+.bksum div span{color:var(--mute)}
+.bksum div b{text-align:right}
+.bksteps{text-align:left;margin:8px 0 0;padding-left:22px;color:var(--mute);
+ font-size:14px;line-height:1.55}
+.bksteps b{color:var(--ink)}
+.chalgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 2px}
+.chalgrid button{background:var(--sf);border-radius:17px;padding:14px 8px;font-weight:800;
+ font-size:15.5px;min-height:56px}
+.chalgrid button span{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-top:2px}
+.chalgrid button.wide{grid-column:1/-1}
+.card button.chalend{background:color-mix(in srgb,var(--coin) 24%,var(--sf));
+ outline:1px solid color-mix(in srgb,var(--coin) 55%,transparent)}
+.sheet .bkscroll{overflow-y:auto;overflow-x:hidden;min-height:0;min-width:0;width:100%;
+ -webkit-overflow-scrolling:touch;padding-bottom:4px;padding-right:12px;scrollbar-width:thin}
+@media (max-width:380px){
+ .instcard .igo{padding:11px 10px}
+ .actrow button{font-size:14.5px}
+ .bar button.chalico{width:47px}
+}
+
 </style>
 
 </head>
@@ -781,7 +874,7 @@ button.coins:active{transform:scale(.96)}
 <button class="tile" data-go="g7"><div class="art a7">&#x265E;&#xFE0E;</div><div><b>Xadrez<span class="cont">Continuar</span></b><span>Contra o computador, do Fácil ao Insano</span><span class="tstat" data-stat="g7"></span></div></button>
 <button class="tile" data-go="g8"><div class="art a8">⚑</div><div><b>Campo Minado<span class="cont">Continuar</span></b><span>Ache as minas sem explodir nenhuma</span><span class="tstat" data-stat="g8"></span></div></button>
 </main>
-<div class="bar"><button id="achbtn">★ Conquistas<span id="achbadge"></span></button><button id="shop0" class="pri">Loja</button></div>
+<div class="bar"><button id="achbtn">★ Conquistas<span id="achbadge"></span></button><button id="bkbtn" aria-label="Backup do progresso: guardar e recuperar moedas, conquistas e partidas">Backup</button><button id="shop0" class="pri">Loja</button></div>
 </div>
 <div class="ov mid" id="snd" role="dialog" aria-modal="true" aria-label="Som"><div class="card"><h2>Som</h2>
 <div class="row"><span>Música de fundo</span><button class="sw" id="swm" role="switch" aria-label="Música de fundo"></button></div>
@@ -835,6 +928,75 @@ button.coins:active{transform:scale(.96)}
   <button class="pri" id="buyok">Comprar e usar agora</button>
   <button id="buycancel">Cancelar</button>
 </div></div>
+
+<div class="ov" id="bkov" role="dialog" aria-modal="true" aria-label="Backup do progresso"><div class="sheet">
+  <div class="top"><h2>Backup do progresso</h2><button class="x" id="bkx" aria-label="Fechar">✕</button></div>
+  <div class="bkscroll">
+  <p class="shopsub" id="bksub">Suas moedas, conquistas, itens da loja e partidas ficam neste aparelho. Guarde uma cópia para trocar de celular ou se recuperar de um imprevisto.</p>
+  <div class="bkerr" id="bkerr" role="alert"></div>
+  <div class="bksec"><h3>Guardar uma cópia</h3>
+   <p id="bkexpinfo">O arquivo leva tudo: saldo, loja, conquistas, estatísticas, desafio do dia e as partidas em andamento.</p>
+   <div class="bkrow"><button class="pri" id="bkexp">Baixar arquivo</button><button id="bkcode">Copiar código</button></div>
+  </div>
+  <div class="bksec"><h3>Recuperar uma cópia</h3>
+   <p>Escolha o arquivo do backup ou cole o código. Antes de trocar qualquer coisa, você vê o resumo e confirma — e o estado atual fica guardado aqui para desfazer.</p>
+   <div class="bkrow"><button id="bkfile">Escolher arquivo</button></div>
+   <input type="file" id="bkinput" accept=".json,application/json,text/plain" hidden>
+   <p style="margin-top:10px">Ou cole o código aqui:</p>
+   <textarea id="bkpaste" placeholder="Cole o código do backup…" aria-label="Código do backup"></textarea>
+   <div class="bkrow" style="margin-top:9px"><button id="bkpastebtn">Conferir código</button></div>
+  </div>
+  <div class="bksec" id="bkprevsec" hidden><h3>Voltar ao estado anterior</h3>
+   <p id="bkprevinfo"></p>
+   <div class="bkrow"><button id="bkprev">Restaurar estado anterior</button></div>
+  </div>
+  <div class="bksec" id="bkinstsec"><h3>Instalar o app</h3>
+   <p id="bkinstinfo">Instalado, o Passatempo abre em tela cheia, funciona sem internet e fica na tela inicial, como um app de verdade.</p>
+   <div class="bkrow"><button class="pri" id="bkinst">Instalar app</button></div>
+   <ol class="bksteps" id="bkinststeps" hidden>
+    <li>Toque em <b>Compartilhar</b> <span aria-hidden="true">(o quadrado com a seta para cima)</span>, na barra do Safari.</li>
+    <li>Role e toque em <b>Adicionar à Tela de Início</b>.</li>
+    <li>Confirme em <b>Adicionar</b>. Pronto: o Passatempo aparece junto dos seus apps.</li>
+   </ol>
+  </div>
+  <div class="bksec"><h3>Versão do app</h3>
+   <p id="bkver">Você está com a versão mais recente que este aparelho conhece.</p>
+   <div class="bkrow"><button id="bkupd" hidden>Atualizar agora</button><button id="bkcheck">Procurar atualização</button></div>
+  </div>
+  </div>
+  <button class="helpok" id="bkok">Voltar ao menu</button>
+</div></div>
+<div class="ov mid" id="bkimpov" role="dialog" aria-modal="true" aria-label="Confirmar a recuperação do backup"><div class="card">
+  <h2>Recuperar este backup?</h2>
+  <p>Ele substitui o progresso atual deste aparelho. O estado de agora fica guardado em <b>Backup → Voltar ao estado anterior</b>, para desfazer se precisar.</p>
+  <div class="bksum" id="bkimpsum"></div>
+  <button class="pri" id="bkimpok">Recuperar e substituir</button>
+  <button id="bkimpdl">Baixar backup atual antes</button>
+  <button id="bkimpcancel">Cancelar, manter como está</button>
+</div></div>
+<div class="ov mid" id="chalov" role="dialog" aria-modal="true" aria-label="Desafiar um amigo"><div class="card">
+  <h2>⚔ Desafiar um amigo</h2>
+  <p>Escolha o jogo: você começa uma partida nova e manda o link. Quem abrir joga <b>exatamente a mesma partida</b> — mesmo tabuleiro, mesmas cartas, mesmas minas.</p>
+  <div class="chalgrid" id="chalgrid"></div>
+  <button id="chalcancel">Cancelar</button>
+</div></div>
+<div class="ov mid" id="challvov" role="dialog" aria-modal="true" aria-label="Escolher o nível do desafio"><div class="card">
+  <h2 id="challvt">Nível do desafio</h2>
+  <p>Vocês dois jogam no mesmo nível, na mesma partida.</p>
+  <div id="challvbtns"></div>
+  <button id="challvcancel">Voltar</button>
+</div></div>
+<div class="ov mid" id="chalrecov" role="dialog" aria-modal="true" aria-label="Desafio recebido"><div class="card">
+  <h2>⚔ Desafio recebido!</h2>
+  <p id="chalrecp"></p>
+  <button class="pri" id="chalrecok">Aceitar e jogar</button>
+  <button id="chalreccancel">Agora não</button>
+</div></div>
+<div class="updbanner" id="updbanner" role="status">
+  <div style="flex:1;min-width:0"><b>Nova versão disponível</b><span>Atualize quando quiser — sua partida continua salva.</span></div>
+  <button class="upx" id="updlater">Depois</button>
+  <button class="upok" id="updnow">Atualizar</button>
+</div>
 <div id="fx" aria-hidden="true"></div>
 <script>
 const BT={
@@ -937,6 +1099,21 @@ const FT={
    bgpatsz:"18px 18px,30px 30px"}}
 };
 const $=id=>document.getElementById(id);
+/* ===== Pacote 5: partidas deterministicas (desafio por link) =====
+   Toda partida nova de Sudoku, Campo Minado, 2048, Paciencia e
+   FreeCell nasce de uma "seed" (codigo curto). Mesma seed = mesma
+   partida, em qualquer aparelho. Partidas antigas (sem seed)
+   continuam valendo; a seed entra na proxima partida nova. */
+const SEEDABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function seedHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rngFrom(seedStr,salt){let a=seedHash(String(seedStr)+"|"+(salt||""))||1;
+ const f=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;
+  return((t^t>>>14)>>>0)/4294967296};
+ f.state=()=>a>>>0;f.setState=v=>{a=v>>>0};return f}
+function newSeed(){let s="";const c=new Uint8Array(6);
+ if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(c);
+ else for(let i=0;i<6;i++)c[i]=Math.random()*256|0;
+ for(let i=0;i<6;i++)s+=SEEDABC[c[i]%SEEDABC.length];return s}
 let S={coins:0,own:{b:["tema","noite"],p:["tema","vidro"],k:["tema","azul"],t:["classico"],f:["dotema"]},
  eq:{b:"tema",p:"tema",k:"tema",t:"classico",f:"dotema"},best:null};
 try{const s=JSON.parse(localStorage.getItem("restaum")||"null");if(s&&s.eq)S=s}catch(e){}
@@ -1310,12 +1487,14 @@ document.querySelectorAll("[data-coins]").forEach(b=>b.onclick=openShop);
 document.querySelectorAll(".endshop").forEach(b=>b.onclick=openShop);
 const SU="♠♥♣♦",lab=r=>({1:"A",11:"J",12:"Q",13:"K"})[r]||r,lst=a=>a[a.length-1];
 let K,ksel,khist,kscore,kpaid,kwon,kbusy=false,ktok=0,kpend=null,kflip=null,kstock=null;
-function kfresh(){
+function kfresh(seed,chal){
  clearFx();
  if(K&&!kpaid&&kscore>0){S.coins+=kscore;save();toast("+"+moedas(kscore)+" pelos pontos da partida")}
  const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({s,r,up:false});
- for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
- K={st:[],wa:[],fo:[[],[],[],[]],tb:[[],[],[],[],[],[],[]]};
+ seed=seed||newSeed();
+ const rng=rngFrom(seed,"paciencia");
+ for(let i=d.length-1;i>0;i--){const j=rng()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
+ K={st:[],wa:[],fo:[[],[],[],[]],tb:[[],[],[],[],[],[],[]],seed,chal:!!chal};
  for(let c=0;c<7;c++)for(let i=0;i<=c;i++){const x=d.pop();x.up=i===c;K.tb[c].push(x)}
  K.st=d;ksel=null;khist=[];kscore=0;kpaid=false;kwon=false;ktok++;kbusy=false;
  $("kend").classList.remove("open");krender();
@@ -1432,7 +1611,7 @@ $("kundo").onclick=()=>{
  if(!khist.length||kwon||kbusy)return;clearFx();
  const o=JSON.parse(khist.pop());K=o.K;kscore=o.kscore;ksel=null;krender();
 };
-$("knew").onclick=kfresh;$("kagain").onclick=kfresh;
+$("knew").onclick=()=>kfresh();$("kagain").onclick=()=>kfresh();
 /* ===== Som ===== */
 const A={c:null,mg:null,sg:null,nb:null,on:false,tm:0,n:0};
 const hz=s=>130.81*Math.pow(2,s/12);
@@ -1503,19 +1682,20 @@ document.querySelectorAll("#snd .row").forEach(r=>r.addEventListener("click",e=>
 $("swm").onclick=()=>{S.snd.m=S.snd.m?0:1;save();sndUI();if(S.snd.m){ainit();mstart()}else mstop()};
 $("swf").onclick=()=>{S.snd.f=S.snd.f?0:1;save();sndUI();if(S.snd.f){ainit();sfx("sel")}};
 /* ===== 2048 ===== */
-let G,gsc,ghist,gover,gpaid,gnew=-1,gmg=[],gwon=false,tx=0,ty=0;
+let G,gsc,ghist,gover,gpaid,gnew=-1,gmg=[],gwon=false,tx=0,ty=0,gSeed=null,gChal=false,gRng=rngFrom(newSeed(),"2048");
 const gcol=v=>{const L=Math.log2(v);return `hsl(${(T48.h+(L-1)*8)%360} ${getComputedStyle(document.documentElement).getPropertyValue("--s48").trim()||"62%"} ${Math.max(36,Math.min(52,T48.l+4-L*1.8))}%)`};
 const gink=v=>{const L=Math.log2(v),h=(T48.h+(L-1)*8)%360,l=Math.max(36,Math.min(52,T48.l+4-L*1.8));return l>44&&h>28&&h<100?"#2a1c00":"#fff"};
 function gpay(){const p=Math.floor(gsc/20);gpaid=true;if(p>0){S.coins+=p;save()}return p}
-function gfresh(){
+function gfresh(seed,chal){
  clearFx();
  if(G&&!gpaid&&gsc>0){const p=gpay();if(p)toast("+"+moedas(p)+" pelos pontos da partida")}
+ gSeed=seed||newSeed();gChal=!!chal;gRng=rngFrom(gSeed,"2048");
  G=Array(16).fill(0);gsc=0;ghist=[];gover=false;gpaid=false;gwon=false;gnew=-1;gmg=[];
  gadd();gadd();$("gend").classList.remove("open");grender();
 }
 function gadd(){
  const e=[];G.forEach((v,i)=>{if(!v)e.push(i)});if(!e.length)return;
- gnew=e[Math.random()*e.length|0];G[gnew]=Math.random()<.9?2:4;
+ gnew=e[gRng()*e.length|0];G[gnew]=gRng()<.9?2:4;
 }
 function grender(){
  $("gb").innerHTML=G.map((v,i)=>`<div class="gc">${v?`<div class="tl4${String(v).length>3?" s4":String(v).length>2?" s3":""}${i===gnew?" new":gmg.includes(i)?" mg":""}" style="background-color:${gcol(v)};color:${gink(v)}">${v}</div>`:""}</div>`).join("");
@@ -1541,7 +1721,7 @@ function gmove(d){
     if(src.from!==p||out[k].srcs.length>1)slides.push({from:src.from,to:p,v:src.v})});
  }
  if(!G.some((v,i)=>v!==old[i])){gmg=[];sfx("err");uxShake($("gb"));return}
- ghist.push({G:old,gsc:sc0});if(ghist.length>20)ghist.shift();
+ ghist.push({G:old,gsc:sc0,rng:gRng.state()});if(ghist.length>20)ghist.shift();
  gadd();sfx(merged?"found":"card");
  if(gsc>(S.g48||0)){S.g48=gsc;save()}
  if(!gwon&&G.includes(2048)){gwon=true;toast("Você formou o 2048! Continue, se quiser ir além.");sfx("win");confetti(110)}hubTile(Math.max(...G));
@@ -1580,9 +1760,9 @@ document.addEventListener("keydown",e=>{
 });
 $("gundo").onclick=()=>{
  if(!ghist.length||gover)return;clearFx();
- const h=ghist.pop();G=h.G;gsc=h.gsc;gnew=-1;gmg=[];grender();
+ const h=ghist.pop();G=h.G;gsc=h.gsc;if(h.rng!=null)gRng.setState(h.rng);gnew=-1;gmg=[];grender();
 };
-$("gnew").onclick=gfresh;$("gagain").onclick=gfresh;$("shop3").onclick=openShop;
+$("gnew").onclick=()=>gfresh();$("gagain").onclick=()=>gfresh();$("shop3").onclick=openShop;
 /* ===== Sudoku ===== */
 let SD=null,ssel=-1,snote=false,sdAnim=null;
 const LV={facil:{n:"Fácil",k:40,c:100},medio:{n:"Médio",k:33,c:200},dificil:{n:"Difícil",k:28,c:350}};
@@ -1602,10 +1782,10 @@ function pick(g){
  }
  return[bi,bm];
 }
-function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function gen(g){
+function shuf(a,rng){const r=rng||Math.random;for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function gen(g,rng){
  const[i,m]=pick(g);if(i<0)return true;
- for(const v of shuf([1,2,3,4,5,6,7,8,9].filter(v=>m>>v&1))){g[i]=v;if(gen(g))return true}
+ for(const v of shuf([1,2,3,4,5,6,7,8,9].filter(v=>m>>v&1),rng)){g[i]=v;if(gen(g,rng))return true}
  g[i]=0;return false;
 }
 function cnt(g,lim){
@@ -1614,16 +1794,18 @@ function cnt(g,lim){
  for(let v=1;v<=9&&t<lim;v++)if(m>>v&1){g[i]=v;t+=cnt(g,lim-t)}
  g[i]=0;return t;
 }
-function sdstart(lv){
+function sdstart(lv,seed,chal){
  clearFx();
- const sol=Array(81).fill(0);gen(sol);
+ seed=seed||newSeed();
+ const rng=rngFrom(seed,"sudoku");
+ const sol=Array(81).fill(0);gen(sol,rng);
  const p=sol.slice();let left=81;
- for(const i of shuf([...Array(81).keys()])){
+ for(const i of shuf([...Array(81).keys()],rng)){
   if(left<=LV[lv].k)break;
   const v=p[i];p[i]=0;
   if(cnt(p,2)===1)left--;else p[i]=v;
  }
- SD={lv,sol,g:p.map(v=>v>0),v:p.slice(),n:Array(81).fill(0),e:0,h:0,t:0,done:false};
+ SD={lv,sol,g:p.map(v=>v>0),v:p.slice(),n:Array(81).fill(0),e:0,h:0,t:0,done:false,seed,chal:!!chal};
  ssel=-1;snote=false;
  $("sdlv").classList.remove("open");$("sdend").classList.remove("open");sdrender();
 }
@@ -1712,11 +1894,12 @@ document.addEventListener("keydown",e=>{
 /* ===== FreeCell ===== */
 let F,fsel,fhist,fmoves,fwon=false,fbusy=false,ftok=0,fpend=null;
 const rd=c=>c.s&1;
-function ffresh(){
+function ffresh(seed,chal){
  clearFx();
+ seed=seed||newSeed();
  const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({s,r,up:true});
- shuf(d);
- F={fc:[null,null,null,null],fo:[[],[],[],[]],tb:[[],[],[],[],[],[],[],[]]};
+ shuf(d,rngFrom(seed,"freecell"));
+ F={fc:[null,null,null,null],fo:[[],[],[],[]],tb:[[],[],[],[],[],[],[],[]],seed,chal:!!chal};
  d.forEach((x,i)=>F.tb[i%8].push(x));
  fsel=null;fhist=[];fmoves=0;fwon=false;fbusy=false;ftok++;
  $("fend").classList.remove("open");frender();
@@ -1817,7 +2000,7 @@ $("fundo").onclick=()=>{
  if(!fhist.length||fwon||fbusy)return;clearFx();
  const o=JSON.parse(fhist.pop());F=o.F;fmoves=o.fmoves;fsel=null;frender();
 };
-$("fnew").onclick=ffresh;$("fagain").onclick=ffresh;$("shop5").onclick=openShop;
+$("fnew").onclick=()=>ffresh();$("fagain").onclick=()=>ffresh();$("shop5").onclick=openShop;
 /* ===== Dama ===== */
 let DB=null,dsel=-1,dlast=[],dlv="medio",dq=0,dh=[],dover=false,dbusy=false,du=false,dTok=0;
 const DIR=[[-1,-1],[-1,1],[1,-1],[1,1]];
@@ -2011,7 +2194,7 @@ $("dc").onclick=()=>{$("dlvm").classList.remove("open");if(!DB)go("home");else i
 /* ===== Xadrez ===== */
 let XS=null,xsel=-1,xlast=[],xlv="medio",xh=[],xover=false,xbusy=false,xu=false,xrep={},xTok=0,xPend=null;
 const XL={facil:{n:"Fácil",c:50},medio:{n:"Médio",c:150},dificil:{n:"Difícil",c:300},insano:{n:"Insano",c:800}};
-const XV=[0,100,320,330,500,900,0],GL=["","♟","♞","♝","♜","♛","♚"];
+const XV=[0,100,320,330,500,900,0],GL=["","♟","♞","♝","♜","♛","♚"],GLW=["","♙","♘","♗","♖","♕","♔"];
 const XN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],XK=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],XB=[[-1,-1],[-1,1],[1,-1],[1,1]],XR=[[-1,0],[1,0],[0,-1],[0,1]];
 const xin=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
 function xatt(b,sq,by){
@@ -2152,7 +2335,7 @@ function xrender(){
  for(let i=0;i<64;i++){
   const r=i>>3,c=i&7,v=XS.b[i];
   const lab="Casa "+"abcdefgh"[c]+(8-r)+": "+(v?XPN[Math.abs(v)]+((Math.abs(v)===4||Math.abs(v)===5)?(v>0?" branca":" preta"):(v>0?" branco":" preto")):"vazia")+(i===xsel?", selecionada":tos.includes(i)?", pode pular para cá":"")+(chk&&i===kp?", rei em xeque":"");
-  h+=`<div class="sq${(r+c)%2?" dk":""}${xlast.includes(i)?" lm":""}${tos.includes(i)?(v?" tc":" to"):""}${chk&&i===kp?" ck":""}${i===xsel?" xs":""}" data-i="${i}" tabindex="0" role="button" aria-label="${lab}">${v?`<span class="xp ${v>0?"me":"ai"}" aria-hidden="true">${GL[Math.abs(v)]}\uFE0E</span>`:""}</div>`;
+  h+=`<div class="sq${(r+c)%2?" dk":""}${xlast.includes(i)?" lm":""}${tos.includes(i)?(v?" tc":" to"):""}${chk&&i===kp?" ck":""}${i===xsel?" xs":""}" data-i="${i}" tabindex="0" role="button" aria-label="${lab}">${v?`<span class="xp ${v>0?"me":"ai"}" aria-hidden="true">${(v>0?GLW:GL)[Math.abs(v)]}\uFE0E</span>`:""}</div>`;
  }
  $("xbd").innerHTML=h;focRes("xbd",fq);
  $("xmvn").textContent=xh.length+1;$("xlvn").textContent=XL[xlv].n;
@@ -2452,15 +2635,15 @@ let lastSnap="",cfmAct=null;
 function snapshot(){
  return{v:1,
   g1:(moves>0&&!rpaid)?{b,score,moves,chain,last,sel,hist,over}:null,
-  g2:((khist.length||kscore>0)&&!kwon)?{K,kscore,khist,kpaid,ksel}:null,
-  g3:(ghist.length&&!gover)?{G,gsc,ghist,gpaid,gwon}:null,
+  g2:(((khist.length||kscore>0)||(K&&K.chal))&&!kwon)?{K,kscore,khist,kpaid,ksel}:null,
+  g3:((ghist.length||gChal)&&!gover)?{G,gsc,ghist,gpaid,gwon,gSeed,gChal,gRngState:gRng.state()}:null,
   g4:(SD&&!SD.done)?{SD,ssel,snote}:null,
-  g5:(fmoves>0&&!fwon)?{F,fhist,fmoves,fsel}:null,
+  g5:((fmoves>0||(F&&F.chal))&&!fwon)?{F,fhist,fmoves,fsel}:null,
   g6:(DB&&!dover&&(dh.length||dbusy))?{b:[...DB],dlv,dq,dh:dh.map(o=>({b:[...o.b],q:o.q})),dlast,dsel,du,busy:dbusy}:null,
   g7:(XS&&!xover&&(xh.length||xbusy))?{XS:{b:[...XS.b],side:XS.side,cas:XS.cas,ep:XS.ep,half:XS.half},xlv,
     xh:xh.map(o=>({s:{b:[...o.s.b],side:o.s.side,cas:o.s.cas,ep:o.s.ep,half:o.s.half},r:o.r,l:o.l})),
     xlast,xsel,xu,xrep}:null,
-  g8:(MS&&MS.started&&!MS.over)?{MS,mflag}:null};
+  g8:(MS&&(MS.started||MS.chal)&&!MS.over)?{MS,mflag}:null};
 }
 function badges(s){
  document.querySelectorAll(".tile[data-go]").forEach(t=>{
@@ -2483,7 +2666,10 @@ function restoreGames(){
    ksel=s.g2.ksel||null;kwon=false;kbusy=false;krender();
    if(K.fo.every(f=>f.length===13))setTimeout(kwin,400);else kauto()}}catch(e){}
  try{if(s.g3&&s.g3.G.length===16){G=s.g3.G.slice();gsc=s.g3.gsc;ghist=s.g3.ghist||[];
-   gpaid=!!s.g3.gpaid;gwon=!!s.g3.gwon;gover=false;gnew=-1;gmg=[];grender()}}catch(e){}
+   gpaid=!!s.g3.gpaid;gwon=!!s.g3.gwon;gover=false;gnew=-1;gmg=[];
+   gSeed=s.g3.gSeed||newSeed();gChal=!!s.g3.gChal;gRng=rngFrom(gSeed,"2048");
+   if(s.g3.gRngState!=null)gRng.setState(s.g3.gRngState);
+   grender()}}catch(e){}
  try{if(s.g4&&s.g4.SD&&s.g4.SD.v.length===81){SD=s.g4.SD;ssel=s.g4.ssel;snote=!!s.g4.snote;sdrender()}}catch(e){}
  try{if(s.g5&&s.g5.F){F=s.g5.F;fhist=s.g5.fhist||[];fmoves=s.g5.fmoves;fsel=s.g5.fsel||null;
    fwon=false;fbusy=false;frender();
@@ -2497,7 +2683,9 @@ function restoreGames(){
    xh=(s.g7.xh||[]).map(o=>({s:{b:Int8Array.from(o.s.b),side:o.s.side,cas:o.s.cas,ep:o.s.ep,half:o.s.half},r:o.r,l:o.l}));
    xlast=s.g7.xlast||[];xsel=s.g7.xsel;xu=!!s.g7.xu;xrep=s.g7.xrep||{};xover=false;
    xbusy=XS.side===-1;xrender();if(xbusy){const tok=++xTok;setTimeout(()=>xreply(tok),400)}}}catch(e){}
- try{if(s.g8&&s.g8.MS&&s.g8.MS.b&&s.g8.MS.b.length===s.g8.MS.rows*s.g8.MS.cols){MS=s.g8.MS;mflag=!!s.g8.mflag;mflagUI();mrender()}}catch(e){}
+ try{if(s.g8&&s.g8.MS&&s.g8.MS.b&&s.g8.MS.b.length===s.g8.MS.rows*s.g8.MS.cols){MS=s.g8.MS;
+   if(!MS.seed)MS.seed=newSeed();if(MS.first==null)MS.first=-1;
+   mflag=!!s.g8.mflag;mflagUI();mrender()}}catch(e){}
  lastSnap=JSON.stringify(snapshot());badges(snapshot());
 }
 function askNew(name,prog,act,extra){
@@ -2550,15 +2738,35 @@ let mzoom=false;
 function mzoomUI(){const b=$("mzoom");b.textContent=mzoom?"Reduzir":"Ampliar";
  b.classList.toggle("on",mzoom);b.setAttribute("aria-pressed",mzoom);
  $("msb").classList.toggle("zoom",mzoom)}
-function msStart(lv){clearFx();const L=MLV[lv];
+function msStart(lv,seed,chal,firstTap){clearFx();const L=MLV[lv];
  mflag=false;mflagUI();mzoom=false;mzoomUI();
+ seed=seed||newSeed();
  MS={lv,rows:L.r,cols:L.c,mines:L.m,started:false,over:false,won:false,t:0,opened:0,flags:0,
-  paid:false,boom:-1,usedFlag:false,b:Array.from({length:L.r*L.c},()=>({m:0,n:0,o:0,f:0}))};
- $("mlvm").classList.remove("open");$("mend").classList.remove("open");mrender();saveGames()}
-function mplant(safe){const banned=new Set([safe,...mNeighbors(safe)]);
- const cand=MS.b.map((_,i)=>i).filter(i=>!banned.has(i));
- for(let i=cand.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cand[i],cand[j]]=[cand[j],cand[i]]}
- cand.slice(0,MS.mines).forEach(i=>MS.b[i].m=1);
+  paid:false,boom:-1,usedFlag:false,seed,chal:!!chal,first:-1,
+  b:Array.from({length:L.r*L.c},()=>({m:0,n:0,o:0,f:0}))};
+ mplant();
+ $("mlvm").classList.remove("open");$("mend").classList.remove("open");mrender();saveGames();
+ if(firstTap!=null&&firstTap>=0&&firstTap<MS.b.length)mReveal(firstTap)}
+/* Minas fixas a partir da seed: os dois jogadores recebem o mesmo
+   campo. No primeiro toque, se alguma mina estiver na casa tocada
+   ou ao redor dela, ela se muda para a proxima casa livre na ordem
+   sorteada pela seed — assim o primeiro toque continua sempre
+   seguro e abre uma area, sem mudar o resto do campo. Quem recebe
+   o link com o primeiro toque incluido abre a mesma casa e joga
+   num campo identico, mina por mina. */
+function mOrder(){const rng=rngFrom(MS.seed,"minado-"+MS.lv);
+ const cand=MS.b.map((_,i)=>i);
+ for(let i=cand.length-1;i>0;i--){const j=rng()*(i+1)|0;[cand[i],cand[j]]=[cand[j],cand[i]]}
+ return cand}
+function mplant(){const order=mOrder();
+ MS.b.forEach(x=>{x.m=0});
+ order.slice(0,MS.mines).forEach(i=>MS.b[i].m=1);
+ MS.b.forEach((x,i)=>{x.n=mNeighbors(i).filter(j=>MS.b[j].m).length})}
+function mMakeSafe(safe){const banned=new Set([safe,...mNeighbors(safe)]);
+ const order=mOrder();
+ for(const i of banned){if(!MS.b[i].m)continue;MS.b[i].m=0;
+  const dest=order.find(j=>!banned.has(j)&&!MS.b[j].m);
+  if(dest!=null)MS.b[dest].m=1}
  MS.b.forEach((x,i)=>{x.n=mNeighbors(i).filter(j=>MS.b[j].m).length})}
 function mOpen(i){const x=MS.b[i];if(x.o||x.f)return true;
  if(x.m)return false;
@@ -2568,7 +2776,7 @@ function mOpen(i){const x=MS.b[i];if(x.o||x.f)return true;
   if(y.n===0)mNeighbors(j).forEach(k=>{if(!MS.b[k].o)q.push([k,d+1])})}
  return true}
 function mCheckWin(){if(MS.opened>=MS.rows*MS.cols-MS.mines)mfinish(true,-1)}
-function mReveal(i){if(!MS.started){mplant(i);MS.started=true}
+function mReveal(i){if(!MS.started){mMakeSafe(i);MS.started=true;MS.first=i}
  if(!mOpen(i)){mfinish(false,i);return}
  sfx("card");mrender();mCheckWin();saveGames()}
 function mChord(i){const x=MS.b[i];if(!x.o||!x.n)return;
@@ -2853,12 +3061,17 @@ function hubInit(){mflagUI();dailyInit();hubAchCheck();if(!S.achInit){S.achInit=
    proximos passos ficam a vista. Foco entra no modal, Tab circula
    dentro dele e volta para quem abriu ao fechar. */
 const OV_CLOSE={xpromo:()=>$("xpromoc").click(),buyov:()=>$("buycancel").click(),
+ bkov:()=>$("bkov").classList.remove("open"),bkimpov:()=>$("bkimpcancel").click(),
+ chalov:()=>$("chalcancel").click(),challvov:()=>$("challvcancel").click(),
+ chalrecov:()=>$("chalreccancel").click(),
  cfmov:()=>$("cfmn").click(),snd:()=>$("snd").classList.remove("open"),
  helpov:()=>$("helpov").classList.remove("open"),shopov:()=>$("close").click(),
  achov:()=>$("achov").classList.remove("open"),
  sdlv:()=>$("sdc").click(),dlvm:()=>$("dc").click(),xlvm:()=>$("xc").click(),
  mlvm:()=>$("mcancel").click()};
 const OV_FOCUS={cfmov:"#cfmn",buyov:"#buycancel",snd:"#swm",helpov:"#helpok",
+ bkov:"#bkx",bkimpov:"#bkimpcancel",chalov:"#chalcancel",challvov:"#challvcancel",
+ chalrecov:"#chalrecok",
  shopov:".tabs button.on",achov:"#achx",xpromo:"[data-pr]"};
 const ovOpen=()=>[...document.querySelectorAll(".ov.open")];
 const ovTop=()=>{const o=ovOpen();return o.length?o[o.length-1]:null};
@@ -2902,7 +3115,480 @@ new MutationObserver(muts=>{
   }}
 }).observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true});
 
-theme();fresh();kfresh();gfresh();ffresh();restoreGames();go("home");sndUI();drawStats();hubInit();saveGames();
+
+/* ===== Pacote 5: instalar (PWA), backup e desafiar por link =====
+   Tres frentes, sem conta e sem servidor: o app instala e roda
+   offline (casca em manifest.webmanifest + sw.js), o progresso
+   sai e volta por arquivo/codigo, e o desafio viaja num link com
+   a seed da partida. Nada aqui apaga progresso sem confirmacao. */
+const APP_VER="5.0";
+const P5={installPrompt:null,swReg:null,swWaiting:null,updating:false,pendingImport:null};
+const BK_PREV="hubjogos-backup-anterior",BK_DISMISS="hubjogos-instalar-depois";
+const CHAL={
+ g4:{slug:"sudoku",n:"Sudoku",desc:"o mesmo puzzle",levels:["facil","medio","dificil"],
+  lvName:lv=>LV[lv].n,lvDesc:lv=>"até "+LV[lv].c+" moedas"},
+ g8:{slug:"minado",n:"Campo Minado",desc:"as mesmas minas",levels:["facil","medio","dificil"],
+  lvName:lv=>MLV[lv].n,lvDesc:lv=>MLV[lv].c+"×"+MLV[lv].r+", "+MLV[lv].m+" minas"},
+ g3:{slug:"2048",n:"2048",desc:"a mesma sequência de blocos"},
+ g2:{slug:"paciencia",n:"Paciência",desc:"o mesmo embaralhamento"},
+ g5:{slug:"freecell",n:"FreeCell",desc:"o mesmo embaralhamento"}};
+const CHAL_BY_SLUG={};for(const g in CHAL)CHAL_BY_SLUG[CHAL[g].slug]=g;
+const CHAL_END={g2:"kend",g3:"gend",g4:"sdend",g5:"fend",g8:"mend"};
+
+function chalState(g){
+ if(g==="g2")return K&&K.seed?{seed:K.seed,chal:!!K.chal}:null;
+ if(g==="g5")return F&&F.seed?{seed:F.seed,chal:!!F.chal}:null;
+ if(g==="g4")return SD&&SD.seed?{seed:SD.seed,lv:SD.lv,chal:!!SD.chal}:null;
+ if(g==="g8")return MS&&MS.seed?{seed:MS.seed,lv:MS.lv,chal:!!MS.chal,
+  first:MS.started?MS.first:-1}:null;
+ if(g==="g3")return gSeed?{seed:gSeed,chal:gChal}:null;
+ return null}
+function chalPayload(g){
+ const st=chalState(g);if(!st)return null;
+ let p=CHAL[g].slug+(st.lv?"."+st.lv:"")+"."+st.seed;
+ if(g==="g8"&&st.first!=null&&st.first>=0)p+="."+st.first;
+ return p+"."+SEEDABC[seedHash(p)%SEEDABC.length]}
+function chalLink(g){
+ const p=chalPayload(g);if(!p)return null;
+ return location.href.split("#")[0]+"#d="+p}
+function chalParse(hash){
+ const m=/^#d=([A-Za-z0-9.]+)$/.exec(hash||"");if(!m)return null;
+ const parts=m[1].split(".");if(parts.length<3)return null;
+ const check=parts.pop(),payload=parts.join(".");
+ if(SEEDABC[seedHash(payload)%SEEDABC.length]!==check)return null;
+ const g=CHAL_BY_SLUG[parts[0]];if(!g)return null;
+ const def=CHAL[g];let i=1,lv=null;
+ if(def.levels){lv=parts[i++];if(!def.levels.includes(lv))return null}
+ const seed=parts[i++];
+ if(!seed||seed.length!==6||[...seed].some(c=>!SEEDABC.includes(c)))return null;
+ let first=-1;
+ if(g==="g8"&&parts[i]!=null){first=+parts[i++];
+  const L=MLV[lv];if(!Number.isInteger(first)||first<0||first>=L.r*L.c)return null}
+ if(i!==parts.length)return null;
+ return{g,lv,seed,first}}
+function chalProg(g){
+ if(g==="g2")return(khist.length||kscore>0)&&!kwon;
+ if(g==="g3")return ghist.length&&!gover;
+ if(g==="g4")return!!(SD&&!SD.done&&sdProg());
+ if(g==="g5")return fmoves>0&&!fwon;
+ if(g==="g8")return!!(MS&&MS.started&&!MS.over);
+ return false}
+function chalResult(g){
+ if(g==="g4"&&SD&&SD.done)return"Resolvi o Sudoku "+LV[SD.lv].n+" em "+fmt(SD.t)+
+  " ("+SD.e+(SD.e===1?" erro":" erros")+", "+SD.h+(SD.h===1?" dica":" dicas")+")";
+ if(g==="g8"&&MS&&MS.over)return MS.won?
+  "Limpei o Campo Minado "+MLV[MS.lv].n+" em "+fmtT(MS.t):
+  "Explodi no Campo Minado "+MLV[MS.lv].n+" depois de abrir "+MS.opened+" casas";
+ if(g==="g3"&&gover)return"Fiz "+fmtN(gsc)+" pontos no 2048 (maior bloco: "+Math.max(...G)+")";
+ if(g==="g2"&&kwon)return"Venci a Paciência com "+fmtN(kscore)+" pontos";
+ if(g==="g5"&&fwon)return"Venci o FreeCell em "+fmoves+(fmoves===1?" jogada":" jogadas");
+ return null}
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ const ta=document.createElement("textarea");ta.value=t;
+ ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+ ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ ta.remove();return ok}
+async function shareOrCopy(title,text,url){
+ if(navigator.share){
+  try{await navigator.share({title,text,url});return"shared"}
+  catch(e){if(e&&e.name==="AbortError")return"cancel"}
+ }
+ return await copyText(text+"\n"+url)?"copied":"fail"}
+async function chalShare(g){
+ const link=chalLink(g);if(!link){toast("Comece uma partida para poder desafiar.");return}
+ const def=CHAL[g],st=chalState(g),res=chalResult(g);
+ const lvTxt=st&&st.lv?" ("+def.lvName(st.lv)+")":"";
+ const text=res?"⚔ "+res+" no Jogos Passatempo. Topa a mesma partida? Abre o link e tenta fazer melhor:"
+  :"⚔ Te desafio no "+def.n+lvTxt+" do Jogos Passatempo! Abre o link e joga exatamente a mesma partida que eu ("+def.desc+"):";
+ const r=await shareOrCopy("Desafio · "+def.n,text,link);
+ if(r==="shared")toast(res?"Resultado enviado! Agora é a vez da outra pessoa.":"Desafio enviado! Boa partida para os dois.");
+ else if(r==="copied")toast("Link copiado! Manda para quem você quer desafiar.");
+ else if(r==="cancel")toast("Sem problema: o botão ⚔ manda o link quando você quiser.");
+ else toast("Não consegui copiar o link neste navegador.")}
+function chalStartMatch(g,lv,seed,chal,first){
+ if(g==="g4")sdstart(lv,seed,chal);
+ else if(g==="g8")msStart(lv,seed,chal,first>=0?first:null);
+ else if(g==="g3")gfresh(seed,chal);
+ else if(g==="g2")kfresh(seed,chal);
+ else if(g==="g5")ffresh(seed,chal);
+ go(g);saveGames();chalPillUpdate()}
+function chalNewChallenge(g,lv){
+ const begin=()=>{chalStartMatch(g,lv,newSeed(),false,-1);
+  setTimeout(()=>chalShare(g),380)};
+ askNew(CHAL[g].n,chalProg(g),begin,
+  " O desafio começa uma partida nova, igualzinha para você e para quem abrir o link.")}
+function chalPillUpdate(){
+ for(const g in CHAL){
+  const pill=$("chalpill-"+g);if(!pill)continue;
+  const st=chalState(g),res=chalResult(g);
+  pill.classList.toggle("on",!!(st&&st.chal&&!res));
+ }}
+function chalReceive(){
+ if(!location.hash.startsWith("#d="))return;
+ const c=chalParse(location.hash);
+ history.replaceState(null,"",location.pathname+location.search);
+ if(!c){go("home");
+  setTimeout(()=>toast("Esse link de desafio não valeu — pode ter vindo cortado. Você caiu no menu, sem perder nada."),350);
+  return}
+ const def=CHAL[c.g];
+ $("chalrecp").innerHTML="Alguém te desafiou no <b>"+def.n+"</b>"+
+  (c.lv?" (nível <b>"+def.lvName(c.lv)+"</b>)":"")+
+  ": é exatamente a mesma partida que a pessoa jogou — "+def.desc+"."+
+  (chalProg(c.g)?" <b>Atenção:</b> sua partida atual de "+def.n+" em andamento será substituída.":"");
+ $("chalrecok").onclick=()=>{$("chalrecov").classList.remove("open");
+  chalStartMatch(c.g,c.lv,c.seed,true,c.first);
+  setTimeout(()=>toast("⚔ Desafio aceito! Mesma partida — boa sorte."),350)};
+ $("chalreccancel").onclick=()=>{$("chalrecov").classList.remove("open");
+  toast("Tudo bem! O link continua valendo se mudar de ideia.")};
+ $("chalrecov").classList.add("open")}
+
+/* ----- Backup do progresso ----- */
+function bkCollect(){
+ save();saveGames();
+ let progresso=null,partidas=null;
+ try{progresso=JSON.parse(localStorage.getItem("restaum")||"null")}catch(e){}
+ try{partidas=JSON.parse(localStorage.getItem(SAVEK)||"null")}catch(e){}
+ return{app:"jogos-passatempo",tipo:"backup",versao:1,
+  exportadoEm:new Date().toISOString(),dados:{progresso,partidas}}}
+function bkDownload(obj){
+ const blob=new Blob([JSON.stringify(obj)],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="jogos-passatempo-backup-"+todayStr()+".json";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function bkEncode(obj){
+ const j=JSON.stringify(obj);
+ return"PASSATEMPO1."+btoa(unescape(encodeURIComponent(j)))
+  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function bkErr(msg){const e=$("bkerr");e.textContent=msg||"";e.classList.toggle("on",!!msg);
+ if(msg)e.scrollIntoView({block:"nearest"})}
+function bkParse(text){
+ const t=(text||"").trim();
+ if(!t)return{err:"Cole o código do backup primeiro — ou escolha o arquivo."};
+ let obj=null;
+ try{
+  if(t.startsWith("PASSATEMPO1.")){
+   let b=t.slice(12).replace(/-/g,"+").replace(/_/g,"/");
+   while(b.length%4)b+="=";
+   obj=JSON.parse(decodeURIComponent(escape(atob(b))));
+  }else obj=JSON.parse(t);
+ }catch(e){return{err:"Não consegui ler esse backup: o arquivo ou código parece cortado ou corrompido. Nada foi alterado."}}
+ if(!obj||typeof obj!=="object"||obj.app!=="jogos-passatempo"||obj.tipo!=="backup")
+  return{err:"Isso não é um backup do Jogos Passatempo. Nada foi alterado."};
+ if(typeof obj.versao!=="number"||obj.versao>1)
+  return{err:"Esse backup veio de uma versão mais nova do jogo. Atualize o Passatempo e tente de novo — nada foi alterado."};
+ const d=obj.dados,p=d&&d.progresso;
+ const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+ if(!isObj(p)||typeof p.coins!=="number"||!isFinite(p.coins)||p.coins<0||
+    !isObj(p.own)||!isObj(p.eq))
+  return{err:"Esse backup está incompleto ou corrompido. Nada foi alterado."};
+ for(const k of["st","meta","ach","snd","daily","streak"])
+  if(p[k]!=null&&!isObj(p[k]))
+   return{err:"Esse backup está incompleto ou corrompido. Nada foi alterado."};
+ if(d.partidas!=null&&(!isObj(d.partidas)||d.partidas.v!==1))
+  return{err:"As partidas desse backup estão corrompidas. Nada foi alterado."};
+ return{obj}}
+const BK_NAMES={g1:"Resta Um",g2:"Paciência",g3:"2048",g4:"Sudoku",g5:"FreeCell",
+ g6:"Dama",g7:"Xadrez",g8:"Campo Minado"};
+function bkSummaryRows(obj){
+ const p=obj.dados.progresso,part=obj.dados.partidas||{};
+ const games=Object.keys(BK_NAMES).filter(g=>part[g]).map(g=>BK_NAMES[g]);
+ const ach=p.ach?Object.keys(p.ach).filter(k=>p.ach[k]).length:0;
+ const items=p.own?Object.values(p.own).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0):0;
+ let when="—";
+ try{when=new Date(obj.exportadoEm).toLocaleString("pt-BR",
+  {day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){}
+ return[["Guardado em",when],
+  ["Moedas",fmtN(p.coins)],
+  ["Conquistas",ach+" de "+ACH.length],
+  ["Itens na coleção",String(items)],
+  ["Dias seguidos de desafio",p.streak&&p.streak.n?String(p.streak.n):"—"],
+  ["Partidas em andamento",games.length?games.join(", "):"nenhuma"]]}
+function bkShowImport(obj){
+ P5.pendingImport=obj;bkErr("");
+ $("bkimpsum").innerHTML=bkSummaryRows(obj)
+  .map(r=>"<div><span>"+r[0]+"</span><b>"+r[1]+"</b></div>").join("");
+ $("bkov").classList.remove("open");
+ $("bkimpov").classList.add("open")}
+function bkApply(obj){
+ /* copia de seguranca automatica: o estado atual nunca some */
+ try{localStorage.setItem(BK_PREV,JSON.stringify(bkCollect()))}catch(e){}
+ localStorage.setItem("restaum",JSON.stringify(obj.dados.progresso));
+ if(obj.dados.partidas)localStorage.setItem(SAVEK,JSON.stringify(obj.dados.partidas));
+ else localStorage.removeItem(SAVEK);
+ try{sessionStorage.setItem("p5-bk-done","1")}catch(e){}
+ location.reload()}
+function bkOpen(){
+ bkErr("");
+ const games=Object.keys(BK_NAMES).filter(g=>snapshot()[g]).length;
+ $("bkexpinfo").textContent="Hoje você tem "+moedas(S.coins)+", "+
+  achCount()+" de "+ACH.length+" conquistas e "+
+  (games?games+(games===1?" partida":" partidas")+" em andamento":"nenhuma partida em andamento")+
+  ". O arquivo leva tudo isso, mais loja, estatísticas e desafio do dia.";
+ let prev=null;
+ try{prev=JSON.parse(localStorage.getItem(BK_PREV)||"null")}catch(e){}
+ const validPrev=prev&&bkParse(JSON.stringify(prev)).obj;
+ $("bkprevsec").hidden=!validPrev;
+ if(validPrev){
+  const rows=bkSummaryRows(prev);
+  $("bkprevinfo").textContent="Da última recuperação, ficou guardado o estado de "+
+   rows[0][1]+" ("+rows[1][1]+" moedas). Restaurar troca um pelo outro — dá para desfazer de novo.";
+ }
+ renderInstall();renderVersion();
+ $("bkov").classList.add("open")}
+
+/* ----- Instalar o app + atualizacao (PWA) ----- */
+const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||
+ navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||
+ (navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function installDismissedRecent(){
+ try{const t=+localStorage.getItem(BK_DISMISS)||0;
+  return Date.now()-t<14*864e5}catch(e){return false}}
+function renderInstall(){
+ const card=$("instcard");
+ const showCard=!isStandalone()&&(P5.installPrompt||isIOS())&&!installDismissedRecent();
+ if(card)card.style.display=showCard?"flex":"none";
+ if(card&&showCard){
+  $("instgo").textContent=isIOS()?"Como instalar":"Instalar";
+ }
+ const btn=$("bkinst"),steps=$("bkinststeps"),info=$("bkinstinfo");
+ if(!btn)return;
+ if(isStandalone()){
+  info.textContent="Você já está usando o app instalado. Ele abre em tela cheia e funciona sem internet.";
+  btn.hidden=true;steps.hidden=true;
+ }else if(isIOS()){
+  info.textContent="No iPhone e no iPad, a instalação é pelo Safari, em três toques:";
+  btn.hidden=false;btn.textContent="Ver como instalar";
+ }else if(P5.installPrompt){
+  info.textContent="Instalado, o Passatempo abre em tela cheia, funciona sem internet e fica na tela inicial, como um app de verdade.";
+  btn.hidden=false;btn.textContent="Instalar app";steps.hidden=true;
+ }else if(location.protocol==="file:"){
+  info.textContent="Você abriu o jogo como arquivo. Para instalar, abra o Passatempo pelo link online, no navegador do celular.";
+  btn.hidden=true;steps.hidden=true;
+ }else{
+  info.textContent="Se o botão de instalar não aparecer aqui, abra o menu do navegador (⋮) e toque em “Instalar app” ou “Adicionar à tela inicial”.";
+  btn.hidden=true;steps.hidden=true;
+ }}
+async function doInstall(){
+ if(isIOS()){
+  bkOpen();
+  const steps=$("bkinststeps");steps.hidden=false;
+  setTimeout(()=>steps.scrollIntoView({block:"nearest"}),80);
+  return;
+ }
+ if(P5.installPrompt){
+  const p=P5.installPrompt;P5.installPrompt=null;
+  try{p.prompt();const c=await p.userChoice;
+   if(c&&c.outcome!=="accepted")
+    toast("Sem problema! Quando quiser, fica em Backup → Instalar o app.");
+  }catch(e){}
+  renderInstall();return;
+ }}
+function renderVersion(){
+ const waiting=!!P5.swWaiting;
+ $("bkupd").hidden=!waiting;
+ $("bkver").textContent=waiting?
+  "Tem uma versão nova esperando. Atualize quando quiser — suas partidas e moedas continuam salvas.":
+  "Versão "+APP_VER+". Você está com a mais recente que este aparelho conhece."}
+function showUpdate(){
+ renderVersion();
+ let later=false;
+ try{later=sessionStorage.getItem("p5-upd-depois")==="1"}catch(e){}
+ if(!later)$("updbanner").classList.add("on")}
+function applyUpdate(){
+ if(P5.swWaiting){P5.updating=true;
+  P5.swWaiting.postMessage({type:"SKIP_WAITING"});
+  setTimeout(()=>{if(P5.updating)location.reload()},2500);
+ }else location.reload()}
+function registerSW(){
+ if(!("serviceWorker" in navigator))return;
+ if(location.protocol!=="https:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
+ navigator.serviceWorker.register("sw.js").then(reg=>{
+  P5.swReg=reg;
+  if(reg.waiting&&navigator.serviceWorker.controller){
+   P5.swWaiting=reg.waiting;showUpdate()}
+  reg.addEventListener("updatefound",()=>{
+   const nw=reg.installing;if(!nw)return;
+   nw.addEventListener("statechange",()=>{
+    if(nw.state==="installed"&&navigator.serviceWorker.controller){
+     P5.swWaiting=reg.waiting||nw;showUpdate()}})});
+  const check=()=>{reg.update().catch(()=>{})};
+  setInterval(check,30*60*1000);
+  document.addEventListener("visibilitychange",()=>{
+   if(!document.hidden)check()});
+ }).catch(()=>{});
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(P5.updating){P5.updating=false;location.reload()}})}
+
+/* ----- Montagem da interface do pacote 5 ----- */
+function p5Init(){
+ /* linha de acao + convite de instalacao, logo apos o desafio do dia */
+ const daily=$("daily");
+ const act=document.createElement("div");act.className="actrow";
+ act.innerHTML='<button id="chalhome" aria-label="Desafiar um amigo: mandar um link com a mesma partida">⚔ Desafiar um amigo</button>';
+ daily.after(act);
+ const card=document.createElement("div");card.className="instcard";card.id="instcard";
+ card.style.display="none";
+ card.innerHTML='<div class="insttop"><div class="iic" aria-hidden="true">⬇</div>'+
+  '<b style="flex:1;min-width:0">Instalar o Passatempo</b>'+
+  '<button class="ix" id="instx" aria-label="Agora não, obrigado">✕</button></div>'+
+  '<div class="instbot"><span>Abre em tela cheia, funciona sem internet e fica na tela inicial, como um app de verdade.</span>'+
+  '<button class="igo" id="instgo">Instalar</button></div>';
+ act.after(card);
+ $("instgo").onclick=doInstall;
+ $("instx").onclick=()=>{
+  try{localStorage.setItem(BK_DISMISS,String(Date.now()))}catch(e){}
+  renderInstall();
+  toast("Tudo bem! Quando quiser, fica em Backup → Instalar o app.")};
+ $("chalhome").onclick=()=>$("chalov").classList.add("open");
+
+ /* folha de desafio: escolher jogo (e nivel) */
+ $("chalgrid").innerHTML=Object.keys(CHAL).map((g,i)=>
+  '<button data-chalg="'+g+'"'+(i===4?' class="wide"':'')+'>'+CHAL[g].n+
+  '<span>'+CHAL[g].desc+'</span></button>').join("");
+ $("chalgrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-chalg]");if(!b)return;
+  const g=b.dataset.chalg,def=CHAL[g];
+  $("chalov").classList.remove("open");
+  if(!def.levels){chalNewChallenge(g,null);return}
+  $("challvt").textContent="⚔ "+def.n+" — qual nível?";
+  $("challvbtns").innerHTML=def.levels.map(lv=>
+   '<button data-challv="'+lv+'">'+def.lvName(lv)+' · '+def.lvDesc(lv)+'</button>').join("");
+  $("challvbtns").querySelectorAll("[data-challv]").forEach(x=>
+   x.onclick=()=>{$("challvov").classList.remove("open");
+    chalNewChallenge(g,x.dataset.challv)});
+  $("challvov").classList.add("open")});
+ $("chalcancel").onclick=()=>$("chalov").classList.remove("open");
+ $("chalov").addEventListener("click",e=>{
+  if(e.target.id==="chalov")$("chalov").classList.remove("open")});
+ $("challvcancel").onclick=()=>{$("challvov").classList.remove("open");
+  $("chalov").classList.add("open")};
+ $("challvov").addEventListener("click",e=>{
+  if(e.target.id==="challvov")$("challvcancel").click()});
+ $("chalrecov").addEventListener("click",e=>{
+  if(e.target.id==="chalrecov")$("chalreccancel").click()});
+
+ /* botao desafiar + pilula de desafio recebido, em cada jogo */
+ for(const g in CHAL){
+  const scr=$(g),bar=scr.querySelector(".bar"),stats=scr.querySelector(".stats");
+  const iconOnly=(g==="g4"||g==="g8");
+  const btn=document.createElement("button");
+  btn.className=iconOnly?"chalico":"chalbtn";
+  btn.innerHTML=iconOnly?"⚔":"⚔ Desafiar";
+  btn.setAttribute("aria-label","Desafiar um amigo nesta partida de "+CHAL[g].n);
+  btn.onclick=()=>chalShare(g);
+  bar.insertBefore(btn,bar.lastElementChild);
+  const pill=document.createElement("div");
+  pill.className="chalpill";pill.id="chalpill-"+g;
+  pill.innerHTML="<span>⚔ Desafio recebido · mesma partida</span>"+
+   '<button aria-label="Compartilhar o link deste desafio">Compartilhar</button>';
+  pill.querySelector("button").onclick=()=>chalShare(g);
+  stats.after(pill);
+  /* fim de partida: compartilhar resultado / desafiar com esta partida */
+  const endCard=$(CHAL_END[g]).querySelector(".card");
+  const eb=document.createElement("button");
+  eb.className="chalend";eb.id="chalend-"+g;
+  eb.onclick=()=>chalShare(g);
+  const pri=endCard.querySelector("button.pri");
+  pri.after(eb);
+ }
+ const updEndLabels=()=>{
+  for(const g in CHAL){
+   const eb=$("chalend-"+g);if(!eb)continue;
+   const st=chalState(g);
+   eb.textContent=st&&st.chal?"⚔ Compartilhar meu resultado":"⚔ Desafiar com esta partida";
+  }};
+ new MutationObserver(muts=>{
+  for(const m of muts)
+   if(m.target.classList&&m.target.classList.contains("ov")&&
+      m.target.classList.contains("open")){updEndLabels();chalPillUpdate()}
+ }).observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true});
+
+ /* backup */
+ $("bkbtn").onclick=bkOpen;
+ $("bkx").onclick=$("bkok").onclick=()=>$("bkov").classList.remove("open");
+ $("bkov").addEventListener("click",e=>{
+  if(e.target.id==="bkov")$("bkov").classList.remove("open")});
+ $("bkexp").onclick=()=>{bkDownload(bkCollect());
+  toast("Arquivo baixado! Guarde num lugar seguro — ele é o seu progresso inteiro.")};
+ $("bkcode").onclick=async()=>{
+  const code=bkEncode(bkCollect());
+  if(await copyText(code))
+   toast(code.length>15000?
+    "Código copiado! Ele é grandinho — para mandar por mensagem, o arquivo costuma ir melhor.":
+    "Código copiado! Cole no outro aparelho, em Backup → Recuperar uma cópia.");
+  else bkErr("Não consegui copiar o código neste navegador. Use o arquivo, que funciona igual.")};
+ $("bkfile").onclick=()=>$("bkinput").click();
+ $("bkinput").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";
+  if(!f)return;
+  let text="";try{text=await f.text()}catch(err){}
+  const r=bkParse(text);
+  if(r.err)bkErr(r.err);else bkShowImport(r.obj)});
+ $("bkpastebtn").onclick=()=>{
+  const r=bkParse($("bkpaste").value);
+  if(r.err)bkErr(r.err);else bkShowImport(r.obj)};
+ $("bkprev").onclick=()=>{
+  let prev=null;
+  try{prev=JSON.parse(localStorage.getItem(BK_PREV)||"null")}catch(e){}
+  const r=prev&&bkParse(JSON.stringify(prev));
+  if(r&&r.obj)bkShowImport(r.obj);
+  else bkErr("Não achei um estado anterior guardado neste aparelho.")};
+ $("bkimpcancel").onclick=()=>{P5.pendingImport=null;
+  $("bkimpov").classList.remove("open");
+  toast("Nada foi alterado. Seu progresso continua como estava.")};
+ $("bkimpov").addEventListener("click",e=>{
+  if(e.target.id==="bkimpov")$("bkimpcancel").click()});
+ $("bkimpdl").onclick=()=>{bkDownload(bkCollect());
+  toast("Backup atual baixado. Agora é só confirmar a recuperação.")};
+ $("bkimpok").onclick=()=>{
+  if(P5.pendingImport)bkApply(P5.pendingImport)};
+ $("bkinst").onclick=doInstall;
+ $("bkupd").onclick=applyUpdate;
+ $("bkcheck").onclick=async()=>{
+  if(!P5.swReg){toast("Neste modo não há atualização para procurar — o jogo já está rodando a versão atual.");return}
+  toast("Procurando atualização…");
+  try{await P5.swReg.update()}catch(e){}
+  setTimeout(()=>{if(!P5.swWaiting)
+   toast("Você já está na versão mais recente.")},900)};
+
+ /* instalar + atualizar */
+ window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();P5.installPrompt=e;renderInstall()});
+ window.addEventListener("appinstalled",()=>{
+  P5.installPrompt=null;renderInstall();
+  toast("App instalado! Agora o Passatempo mora na sua tela inicial.")});
+ $("updnow").onclick=applyUpdate;
+ $("updlater").onclick=()=>{
+  $("updbanner").classList.remove("on");
+  try{sessionStorage.setItem("p5-upd-depois","1")}catch(e){}
+  toast("Beleza! A atualização fica esperando em Backup → Versão do app.")};
+ registerSW();renderInstall();renderVersion();
+
+ /* navegacao: pilula acompanha; dica unica do botao ⚔ compacto */
+ const _go5=go;go=function(s){_go5(s);chalPillUpdate();
+  if(s==="g4"||s==="g8"){
+   let seen=false;
+   try{seen=localStorage.getItem("hubjogos-dica-desafio")==="1"}catch(e){}
+   if(!seen){try{localStorage.setItem("hubjogos-dica-desafio","1")}catch(e){}
+    setTimeout(()=>{if(document.body.dataset.s===s)
+     toast("Dica: o botão ⚔ desafia um amigo nesta mesma partida.")},700)}}};
+ chalPillUpdate();updEndLabels();
+
+ /* link de desafio: na abertura e com o app ja aberto */
+ window.addEventListener("hashchange",chalReceive);
+ chalReceive();
+
+ let bkDone=false;
+ try{bkDone=sessionStorage.getItem("p5-bk-done")==="1";
+  sessionStorage.removeItem("p5-bk-done")}catch(e){}
+ if(bkDone)setTimeout(()=>toast("Backup recuperado! Seu progresso voltou. O estado anterior ficou em Backup, para desfazer."),500);
+}
+
+theme();fresh();kfresh();gfresh();ffresh();restoreGames();go("home");sndUI();drawStats();hubInit();saveGames();p5Init();
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Jogos Passatempo
 
-Oito jogos clássicos para jogar no celular, num arquivo HTML só — sem instalar, sem cadastro e sem build. Abriu, jogou.
+Oito jogos clássicos para jogar no celular — sem cadastro e sem build. Abriu, jogou. E dá para **instalar como app**: abre em tela cheia, funciona sem internet e fica na tela inicial.
 
 **Jogar agora:** https://zezoluiz.github.io/Hub-Jogos-Passatempo/
 
@@ -34,7 +34,27 @@ Cada jogo tem um **Como jogar** no botão **?** do cabeçalho, explicando objeti
 - **Computador sem congelar a tela**: na Dama e no Xadrez, inclusive no nível Insano, o computador pensa em segundo plano — dá para abrir a ajuda, voltar ao menu e até desfazer enquanto ele pensa.
 - **Animações em tudo**: o pino do Resta Um salta em arco, as cartas deslizam e viram, as peças da Dama e do Xadrez deslizam (captura múltipla por etapas, roque com a torre junto, promoção), os blocos do 2048 deslizam e se fundem, o Campo Minado abre em cascata, e vitórias, conquistas e desafio do dia ganham confete, com o contador de moedas subindo até o novo saldo. Quem prefere menos movimento é respeitado: com `prefers-reduced-motion` ativado no aparelho, as animações desligam.
 - **Acessibilidade**: zoom liberado, tabuleiros e cartas operáveis por teclado (Tab, setas, Enter/Espaço; Esc fecha as janelas) e rótulos em português para leitor de tela — inclusive o saldo de moedas e o preço de cada item da loja.
-- Tudo fica salvo no próprio navegador (`localStorage`): partidas, moedas, conquistas e itens da loja. Nada sai do aparelho.
+- Tudo fica salvo no próprio navegador (`localStorage`): partidas, moedas, conquistas e itens da loja. Nada sai do aparelho — e o **backup** (abaixo) leva tudo para outro celular quando você quiser.
+
+## Instalar o app (e jogar sem internet)
+
+Na versão online, o navegador oferece **Instalar o Passatempo** no menu do jogo (ou em **Backup → Instalar o app**). No Android/Chrome é um toque; no iPhone/iPad, o jogo mostra o passo a passo do Safari (**Compartilhar → Adicionar à Tela de Início**). Depois da primeira visita, o jogo abre **100% offline** — partidas, loja e conquistas continuam valendo sem rede. Quando sai uma versão nova, aparece um aviso discreto **“Nova versão disponível”**: a troca só acontece quando você toca em **Atualizar**, nunca no meio de uma partida, e o progresso continua salvo.
+
+## Backup do progresso
+
+No botão **Backup** do menu:
+
+- **Guardar uma cópia** baixa um arquivo (`jogos-passatempo-backup-AAAA-MM-DD.json`) com tudo — moedas, itens da loja, conquistas, estatísticas, desafio do dia e partidas em andamento — ou copia um código para colar em outro aparelho.
+- **Recuperar uma cópia** aceita o arquivo ou o código colado. Antes de substituir qualquer coisa, o jogo mostra um resumo (data, moedas, conquistas, partidas) e pede confirmação. Arquivo corrompido, de outro app ou de uma versão mais nova é recusado com explicação, sem tocar no seu progresso.
+- Ao recuperar, o estado atual fica guardado em **Backup → Voltar ao estado anterior**: dá para desfazer (e desfazer o desfazer).
+
+## Desafiar um amigo por link
+
+Botão **⚔ Desafiar um amigo** no menu — ou o botão **⚔ Desafiar** dentro da partida e no fim dela. Você manda um link (pelo compartilhamento do celular ou copiando) e quem abrir joga **exatamente a mesma partida**, no mesmo nível:
+
+- **Sudoku**: o mesmo puzzle. **Campo Minado**: as mesmas minas — e o primeiro toque continua sempre seguro; se você já abriu a primeira casa antes de mandar, o link leva esse toque junto e a abertura é idêntica. **2048**: a mesma sequência de blocos novos. **Paciência** e **FreeCell**: o mesmo embaralhamento.
+- Quem recebe vê o aviso **“Desafio recebido!”** e só substitui a partida em andamento se aceitar. Ao terminar, o botão **Compartilhar meu resultado** manda o resultado (jogo, nível, tempo ou pontos) com o mesmo link, para a revanche.
+- Link cortado ou adulterado cai no menu com um aviso, sem apagar nada. O desafio do dia e as partidas normais não são afetados.
 
 ## Como abrir no seu computador
 
@@ -45,9 +65,13 @@ python3 -m http.server 8000
 # depois abra http://localhost:8000
 ```
 
-Funciona offline; a única coisa carregada da internet é a fonte (Bricolage Grotesque, via Google Fonts). Sem rede, o jogo usa a fonte padrão do aparelho e continua igual.
+Funciona offline; a única coisa carregada da internet é a fonte (Bricolage Grotesque, via Google Fonts), que também fica em cache depois da primeira visita. Sem rede e sem cache, o jogo usa a fonte padrão do aparelho e continua igual. Aberto como arquivo (`file://`), o jogo roda igual — só não instala nem atualiza sozinho, porque isso exige a versão online (https).
 
 ## Estrutura
 
-- `index.html` — o Jogos Passatempo inteiro: menu, os 8 jogos, loja, desafio do dia, conquistas, som e salvamento.
+- `index.html` — o Jogos Passatempo inteiro: menu, os 8 jogos, loja, desafio do dia, conquistas, som, salvamento, backup e desafio por link.
+- `manifest.webmanifest` — a identidade do app instalável (nome, cores, ícones). Caminhos relativos, para funcionar no subcaminho do GitHub Pages.
+- `sw.js` — o service worker: guarda a casca do app para abrir offline e só troca de versão quando a pessoa toca em **Atualizar**. Para publicar uma versão nova, suba o número de `CACHE` nele e o `APP_VER` no `index.html`.
+- `icons/` — ícone vetorial do app; os ícones raster de instalação vão embutidos no `manifest.webmanifest`. Para trocar a identidade visual, substitua o SVG, regenere os ícones do manifest e ajuste o nome nele.
+- `screenshots/` — imagem do menu usada na tela de instalação.
 - `README.md` — este arquivo.
